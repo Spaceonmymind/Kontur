@@ -1,0 +1,374 @@
+{
+  "$id": "urn:kontur:model-contract:0.1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "formulas": {
+      "properties": {
+        "rules": {
+          "items": {
+            "properties": {
+              "applies_to": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "formula_id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "interpretation_status": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "source_cell": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "source_expression": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "formula_id",
+              "source_cell",
+              "source_expression",
+              "applies_to",
+              "interpretation_status"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "source_formula_count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rules",
+        "source_formula_count"
+      ],
+      "type": "object"
+    },
+    "groups": {
+      "properties": {
+        "entities": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "parameter_groups": {
+          "items": {
+            "properties": {
+              "group_id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "parameter_ids": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "group_id",
+              "parameter_ids"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "entities",
+        "parameter_groups"
+      ],
+      "type": "object"
+    },
+    "manifest": {
+      "$id": "urn:kontur:model-manifest:0.1.0",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "formula_catalog_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "historical_reproduction_requirements": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "metric_registry_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "model_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "model_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "parameter_registry_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "registries": {
+          "additionalProperties": false,
+          "properties": {
+            "formulas": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "groups": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "metrics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "parameters": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "policy": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "parameters",
+            "groups",
+            "formulas",
+            "metrics",
+            "policy"
+          ],
+          "type": "object"
+        },
+        "schema_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_workbook_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "validation_rules_version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "model_id",
+        "model_version",
+        "source_workbook_sha256",
+        "parameter_registry_version",
+        "formula_catalog_version",
+        "metric_registry_version",
+        "validation_rules_version",
+        "registries",
+        "limitations",
+        "provenance",
+        "historical_reproduction_requirements"
+      ],
+      "title": "KONTUR financial model manifest",
+      "type": "object"
+    },
+    "metrics": {
+      "properties": {
+        "metrics": {
+          "items": {
+            "properties": {
+              "control_scenarios": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "excel_cell": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "metric_id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "name": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "source_formula_id": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "metric_id",
+              "name",
+              "excel_cell",
+              "source_formula_id",
+              "control_scenarios"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "metrics"
+      ],
+      "type": "object"
+    },
+    "parameters": {
+      "properties": {
+        "empty_green_cells": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "parameters": {
+          "items": {
+            "properties": {
+              "automatic_fill_allowed": {
+                "type": "boolean"
+              },
+              "classification": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "excel": {
+                "properties": {
+                  "address": {
+                    "pattern": "^[A-Z]+[1-9][0-9]*$",
+                    "type": "string"
+                  },
+                  "sheet": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "sheet_id": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "sheet_id",
+                  "sheet",
+                  "address"
+                ],
+                "type": "object"
+              },
+              "has_default": {
+                "type": "boolean"
+              },
+              "has_formula": {
+                "type": "boolean"
+              },
+              "interpretation_status": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "parameter_id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "technical_name": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "parameter_id",
+              "technical_name",
+              "excel",
+              "classification",
+              "interpretation_status",
+              "automatic_fill_allowed",
+              "has_formula",
+              "has_default"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "parameters",
+        "empty_green_cells"
+      ],
+      "type": "object"
+    },
+    "policy": {
+      "properties": {
+        "allowed_sources": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "fill_modes": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rules": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "allowed_sources",
+        "fill_modes",
+        "rules"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "manifest",
+    "parameters",
+    "groups",
+    "formulas",
+    "metrics",
+    "policy"
+  ],
+  "title": "KONTUR financial model contract envelope",
+  "type": "object"
+}

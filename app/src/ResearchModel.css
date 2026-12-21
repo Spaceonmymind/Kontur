@@ -1,0 +1,122 @@
+.research-model {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.research-model :is(h1, h2, p) {
+  margin: 0 0 10px;
+}
+.research-model h2 {
+  font-size: 19px;
+}
+.research-model .product-page-header {
+  margin-bottom: 0;
+}
+.research-model :is(.rm-note, small, .rm-step span) {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.rm-step,
+.rm-title {
+  background: var(--bg-panel);
+  border-radius: 10px;
+  border: 1px solid var(--border-default);
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.rm-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.rm-step[data-state='RUNNING'],
+.rm-step[data-state='RETRY_REQUIRED'] {
+  border-color: var(--accent-amber);
+}
+.rm-step[data-state='RUNNING'] span,
+.rm-spin {
+  color: var(--accent-amber);
+}
+.rm-step[data-state='SUCCEEDED'] span {
+  color: #70d7ae;
+}
+.rm-spin {
+  animation: rm-turn 1s linear infinite;
+}
+@keyframes rm-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rm-spin {
+    animation: none;
+  }
+}
+.rm-scroll {
+  overflow: auto;
+  max-height: 62vh;
+}
+.rm-scroll :is(td, th) {
+  white-space: nowrap;
+  padding: 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.rm-scroll th:first-child {
+  text-align: left;
+}
+.rm-scroll table {
+  width: 100%;
+}
+.rm-scroll thead {
+  position: sticky;
+  top: 0;
+  background: var(--bg-panel);
+}
+.research-model label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  justify-content: end;
+  min-width: 0;
+}
+.research-model summary {
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.research-model form {
+  display: grid;
+  gap: 16px;
+}
+.product-workspace .product-content {
+  overflow-wrap: anywhere;
+}
+.product-workspace [hidden] {
+  display: none !important;
+}
+.product-workspace .product-sidebar .product-history-link {
+  margin-top: 5px;
+}
+@media (min-width: 961px) {
+  .product-workspace .product-sidebar nav {
+    position: sticky;
+    top: 80px;
+  }
+}
+@media (max-width: 760px) {
+  .product-workspace .product-tabs {
+    flex-wrap: wrap;
+  }
+  .product-workspace .product-content {
+    max-width: 100%;
+  }
+  .product-workspace .portal-actions {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,51 @@
+direction: right
+
+classes: {
+  box: {
+    style.fill: "#172A46"
+    style.stroke: "#60A5FA"
+    style.font-color: "#FFFFFF"
+    style.border-radius: 8
+  }
+}
+
+usr: "User" {
+  class: box
+}
+pr: "Project" {
+  class: box
+}
+ver: "ProjectVersion" {
+  class: box
+}
+model: "FinancialModelVersion" {
+  class: box
+}
+par: "ParameterValue" {
+  class: box
+}
+ev: "Evidence / Source" {
+  class: box
+}
+sc: "Scenario" {
+  class: box
+}
+run: "CalculationRun / Snapshot" {
+  class: box
+}
+rr: "ResearchRun / AgentRun" {
+  class: box
+}
+report: "Report / AuditEvent" {
+  class: box
+}
+
+usr -> pr: "владеет"
+pr -> ver: "версии"
+model -> ver: "контракт"
+ver -> par: "значения"
+par -> ev: "источники"
+ver -> sc: "сценарии"
+sc -> run: "расчёты"
+ver -> rr: "исследования"
+run -> report: "отчёты"

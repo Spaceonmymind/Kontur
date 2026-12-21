@@ -1,0 +1,105 @@
+
+direction: down
+
+classes: {
+  service: {
+    style: {
+      fill: "#172A46"
+      stroke: "#60A5FA"
+      font-color: "#FFFFFF"
+      border-radius: 12
+    }
+  }
+  ai: {
+    style: {
+      fill: "#30214F"
+      stroke: "#A78BFA"
+      font-color: "#FFFFFF"
+      border-radius: 12
+    }
+  }
+  finance: {
+    style: {
+      fill: "#123D38"
+      stroke: "#34D399"
+      font-color: "#FFFFFF"
+      border-radius: 12
+    }
+  }
+}
+
+users: Пользователи {
+  shape: person
+}
+
+frontend: Frontend {
+  class: service
+  label: "React + TypeScript"
+}
+
+backend: Backend {
+  class: service
+  label: "FastAPI"
+}
+
+agents: Мультиагентная система {
+  style.fill: "#151B36"
+  style.stroke: "#A78BFA"
+
+  orchestrator: Оркестратор {
+    class: ai
+  }
+
+  research: Исследовательские агенты {
+    class: ai
+  }
+
+  validation: Агенты проверки {
+    class: ai
+  }
+
+  referee: Финальный рефери {
+    class: ai
+  }
+
+  orchestrator -> research
+  research -> validation
+  validation -> referee
+}
+
+polza: "Polza.ai / LLM" {
+  class: ai
+}
+
+web: Веб-исследования {
+  class: service
+}
+
+finance: Финансовый движок {
+  class: finance
+}
+
+excel: Эталонная модель Excel {
+  class: finance
+}
+
+database: PostgreSQL {
+  class: service
+  shape: cylinder
+}
+
+results: Результаты {
+  class: finance
+  label: "Дашборд / XLSX / DOCX / PPTX"
+}
+
+users -> frontend
+frontend -> backend
+backend -> agents.orchestrator
+agents.research -> web
+agents.orchestrator -> polza
+backend -> database
+agents.referee -> finance
+excel -> finance
+finance -> results
+results -> frontend

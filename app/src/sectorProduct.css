@@ -1,0 +1,117 @@
+.unified {
+  max-width: 1380px;
+  margin: auto;
+  padding: clamp(12px, 3vw, 42px);
+  overflow-wrap: anywhere;
+}
+.unified h1 {
+  font-size: clamp(22px, 2vw, 32px);
+  margin-right: auto;
+}
+.unified .panel {
+  min-width: 0;
+  margin: 18px 0;
+}
+.unified .sector-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 20px 0;
+}
+.unified .sector-tabs button {
+  font-size: 13px;
+}
+.sector-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
+  gap: 14px;
+  align-items: end;
+  margin: 16px 0;
+}
+.unified label {
+  display: grid;
+  gap: 6px;
+  color: #d4d7de;
+  font-size: 14px;
+}
+.unified .product-analysis-consent {
+  display: flex;
+}
+.unified input:not([type='checkbox']),
+.unified select {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #444953;
+  background: #13161a;
+  color: #eee;
+  padding: 10px;
+  border-radius: 9px;
+}
+.unified small {
+  color: #aaaeb8;
+}
+.sector-chart {
+  margin: 24px 0;
+}
+.sector-chart span {
+  margin-right: 20px;
+}
+.sector-chart svg {
+  width: 100%;
+  max-height: 300px;
+}
+.unified .portal-table-scroll {
+  max-height: 440px;
+  overflow: auto;
+  margin: 15px 0;
+}
+.unified .portal-table thead th {
+  background: #24272b;
+  position: sticky;
+  top: 0;
+}
+.unified .portal-table td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.unified .sector-form {
+  padding: 10px 0;
+}
+.unified .portal-actions {
+  margin-top: 18px;
+}
+.sector-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.sector-stats div {
+  padding: 16px;
+  background: #24272b;
+  border-radius: 12px;
+}
+.sector-stats strong {
+  display: block;
+  font-size: clamp(17px, 1.35vw, 22px);
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.unified .brief article {
+  max-width: 84ch;
+  line-height: 1.55;
+  margin-bottom: 24px;
+}
+.unified summary {
+  cursor: pointer;
+  line-height: 1.5;
+}
+.unified .sector-fields label {
+  align-self: end;
+}
+.unified .sector-fields small {
+  min-height: 1.5em;
+}
+.unified .sector-tabs {
+  padding: 6px 0;
+}

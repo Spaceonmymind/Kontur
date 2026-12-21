@@ -1,0 +1,43 @@
+direction: right
+
+classes: {
+  box: {
+    style.fill: "#172A46"
+    style.stroke: "#60A5FA"
+    style.font-color: "#FFFFFF"
+    style.border-radius: 8
+  }
+}
+
+doc: "Документы" {
+  class: box
+}
+plan: "План" {
+  class: box
+}
+search: "Параллельное исследование" {
+  class: box
+}
+review: "Независимая проверка" {
+  class: box
+}
+confirm: "Подтверждение" {
+  class: box
+}
+calc: "Расчёт" {
+  class: box
+}
+analysis: "Аналитика" {
+  class: box
+}
+report: "Аудит и отчёт" {
+  class: box
+}
+
+doc -> plan
+plan -> search
+search -> review
+review -> confirm
+confirm -> calc
+calc -> analysis
+analysis -> report

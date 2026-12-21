@@ -1,0 +1,40 @@
+{
+  "allowed_sources": [
+    "USER_INPUT",
+    "PROJECT_DOCUMENT",
+    "MARKET_RESEARCH",
+    "REGULATORY",
+    "EXPERT_ASSUMPTION",
+    "FORECAST",
+    "TEMPLATE_CONSTANT",
+    "UNKNOWN"
+  ],
+  "fill_modes": [
+    "USER_ONLY",
+    "AI_SUGGESTION",
+    "AI_RESEARCH",
+    "EXPERT_REVIEW",
+    "PROTECTED",
+    "UNKNOWN"
+  ],
+  "formula_cell_count": 6674,
+  "policies_preliminary": true,
+  "protected_formula_address_source": "docs/audit/F-00.4_FORMULA_REGISTRY.jsonl",
+  "required_value_provenance": [
+    "actual_source",
+    "as_of_date",
+    "geographic_scope",
+    "currency",
+    "evidence_reference",
+    "verification_status",
+    "user_confirmation_status",
+    "change_history"
+  ],
+  "rules": [
+    "Все предложения AI подлежат проверке и подтверждению пользователем.",
+    "UNKNOWN не допускает автоматического заполнения.",
+    "Формульные ячейки защищены, независимо от цвета.",
+    "Значение эталона само по себе не является универсальным значением по умолчанию."
+  ],
+  "schema_version": "1.0"
+}

@@ -1,0 +1,38 @@
+{
+  "formula_catalog_version": "0.1.0-draft",
+  "historical_reproduction_requirements": [
+    "Версия контракта и исходных формул",
+    "Подтверждённые значения и их происхождение",
+    "Версия детерминированного движка и правила округления",
+    "Зависимости и известные ограничения"
+  ],
+  "limitations": [
+    "LIM-XLSX-001",
+    "LIM-XLSX-002",
+    "LIM-XLSX-003",
+    "LIM-PARITY-001",
+    "LIM-FRONTEND-001",
+    "LIM-PARAM-001"
+  ],
+  "metric_registry_version": "0.1.0-draft",
+  "model_id": "KONTUR-IFTP-REFERENCE",
+  "model_version": "0.1.0-draft",
+  "parameter_registry_version": "0.1.0-draft",
+  "provenance": [
+    "docs/audit/F-00.3_PARAMETER_REGISTRY.json",
+    "docs/audit/F-00.4_FORMULA_REGISTRY.jsonl",
+    "docs/audit/F-00.4_DEPENDENCY_GRAPH.json",
+    "docs/audit/F-00.6_EXCEL_MAPPING.json",
+    "docs/audit/F-00.7_REFERENCE_TEST_CASES.json"
+  ],
+  "registries": {
+    "formulas": "FORMULA_CATALOG.json",
+    "groups": "PARAMETER_GROUPS.json",
+    "metrics": "METRIC_REGISTRY.json",
+    "parameters": "PARAMETER_REGISTRY.json",
+    "policy": "INPUT_POLICY.json"
+  },
+  "schema_version": "1.0",
+  "source_workbook_sha256": "1ccb9c29149196ed5bb4df5c67b29fc66f98ea50842765ae9894aefa7ea46993",
+  "validation_rules_version": "0.1.0-draft"
+}

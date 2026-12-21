@@ -1,0 +1,127 @@
+name: kontur_f04
+x-backend-environment: &backend-environment
+  KONTUR_ENVIRONMENT: development
+  KONTUR_WEB_RESEARCH_ENABLED: ${KONTUR_WEB_RESEARCH_ENABLED:-false}
+  KONTUR_WEB_RESEARCH_HOSTS: ${KONTUR_WEB_RESEARCH_HOSTS:-[]}
+  KONTUR_DOCUMENT_PROCESSING: "true"
+  KONTUR_DATABASE_URL: postgresql+psycopg://kontur_app:${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD}@postgres:5432/kontur
+  KONTUR_REDIS_URL: redis://redis:6379/0
+  KONTUR_STORAGE_ROOT: /data
+  KONTUR_LOG_LEVEL: ${KONTUR_LOG_LEVEL:-INFO}
+  KONTUR_ALLOW_REGISTRATION: ${KONTUR_ALLOW_REGISTRATION:-true}
+  KONTUR_COOKIE_SECURE: ${KONTUR_COOKIE_SECURE:-false}
+services:
+  postgres:
+    image: postgres:16.8-alpine
+    entrypoint: ["/bin/sh", "/opt/kontur/lock-pgdata.sh"]
+    command: ["postgres"]
+    environment:
+      POSTGRES_DB: kontur
+      POSTGRES_USER: kontur_bootstrap
+      POSTGRES_PASSWORD: ${POSTGRES_BOOTSTRAP_PASSWORD:?Set POSTGRES_BOOTSTRAP_PASSWORD}
+      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD}
+      POSTGRES_MIGRATOR_PASSWORD: ${POSTGRES_MIGRATOR_PASSWORD:?Set POSTGRES_MIGRATOR_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres/lock-pgdata.sh:/opt/kontur/lock-pgdata.sh:ro
+      - ./infra/postgres/01-app-user.sh:/docker-entrypoint-initdb.d/01-app-user.sh:ro
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kontur_bootstrap -d kontur"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7.4.2-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["redis_data:/data"]
+    networks: [internal]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  migrate:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      <<: *backend-environment
+      KONTUR_DATABASE_URL: postgresql+psycopg://kontur_migrator:${POSTGRES_MIGRATOR_PASSWORD:?Set POSTGRES_MIGRATOR_PASSWORD}@postgres:5432/kontur
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    networks: [internal]
+    restart: "no"
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      <<: *backend-environment
+      KONTUR_LIVE_AI_PILOT_BUDGET_RUB: ${KONTUR_LIVE_AI_PILOT_BUDGET_RUB:-}
+    ports: ["127.0.0.1:18080:8000"]
+    volumes: ["file_storage:/data"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
+    networks: [internal, edge]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=8)"]
+      interval: 5s
+      timeout: 10s
+      retries: 12
+  worker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      <<: *backend-environment
+      KONTUR_WORKFLOW_PROVIDER_SLOTS: ${KONTUR_WORKFLOW_PROVIDER_SLOTS:-2}
+      KONTUR_LIVE_AI_PILOT_BUDGET_RUB: ${KONTUR_LIVE_AI_PILOT_BUDGET_RUB:-}
+      KONTUR_LIVE_AI_POLZA_KEY: ${KONTUR_LIVE_AI_POLZA_KEY:-}
+    command: ["python", "-m", "kontur.worker"]
+    volumes: ["file_storage:/data"]
+    depends_on:
+      backend: {condition: service_healthy}
+    networks: [internal]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os; os.kill(1, 0)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+  research-worker:
+    profiles: [web-research]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment: *backend-environment
+    command: ["python", "-m", "kontur.research_worker"]
+    depends_on:
+      backend: {condition: service_healthy}
+    networks: [internal, research-egress]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  frontend:
+    build:
+      context: .
+      dockerfile: infra/frontend/Dockerfile
+    ports: ["127.0.0.1:13000:8080"]
+    depends_on:
+      backend: {condition: service_healthy}
+    networks: [edge]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+networks:
+  edge: {}
+  research-egress: {}
+  internal:
+    internal: true
+volumes:
+  postgres_data:
+  redis_data:
+  file_storage:

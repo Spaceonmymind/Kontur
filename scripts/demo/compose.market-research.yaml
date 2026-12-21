@@ -1,0 +1,45 @@
+services:
+  backend:
+    environment: &market-research
+      KONTUR_PILOT_MODEL: ${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}
+      KONTUR_MODEL_ASSISTANT: ${KONTUR_MODEL_ASSISTANT:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_MODEL_A_03: ${KONTUR_MODEL_A_03:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_MODEL_A_05: ${KONTUR_MODEL_A_05:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_MODEL_A_06: ${KONTUR_MODEL_A_06:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_MODEL_A_07: ${KONTUR_MODEL_A_07:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_MODEL_A_08: ${KONTUR_MODEL_A_08:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_MODEL_A_09: ${KONTUR_MODEL_A_09:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_MODEL_A_10: ${KONTUR_MODEL_A_10:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_MODEL_A_11: ${KONTUR_MODEL_A_11:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_MODEL_A_12: ${KONTUR_MODEL_A_12:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_MODEL_A_13: ${KONTUR_MODEL_A_13:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_MODEL_A_14: ${KONTUR_MODEL_A_14:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_MODEL_A_15: ${KONTUR_MODEL_A_15:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_MODEL_A_16: ${KONTUR_MODEL_A_16:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_MODEL_A_17: ${KONTUR_MODEL_A_17:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_MODEL_A_18: ${KONTUR_MODEL_A_18:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_MODEL_A_19: ${KONTUR_MODEL_A_19:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_MODEL_A_20: ${KONTUR_MODEL_A_20:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_MODEL_A_21: ${KONTUR_MODEL_A_21:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_MODEL_A_22: ${KONTUR_MODEL_A_22:-${KONTUR_PILOT_MODEL:-anthropic/claude-opus-5.5}}
+      KONTUR_WEB_RESEARCH_ENABLED: "true"
+      KONTUR_PROTOTYPE_WEB_RESEARCH: "true"
+      KONTUR_WEB_RESEARCH_HOSTS: '${DEMO_RESEARCH_HOSTS_JSON:-["dadata.ru","checko.ru","api-fns.ru","getcourse.ru","www.insales.ru","www.amocrm.ru","www.directum.ru","kontur.ru","yandex.cloud","potok.io","huntflow.ru","vds.selectel.ru","career.habr.com","botpress.com","www.voiceflow.com","www.ankr.com","getblock.io","nownodes.io","htmlacademy.ru","stepik.org","otus.ru","www.keysystems.ru","budget.gov.ru","zakupki.gov.ru"]}'
+      KONTUR_WEB_RESEARCH_INDEX: '{"https://dadata.ru/pricing/":"корпоративные API","https://checko.ru/integration/api":"корпоративные API","https://api-fns.ru/api_help":"корпоративные API","https://getcourse.ru/prices":"LMS курсы","https://www.insales.ru/pricing":"eCommerce","https://www.amocrm.ru/buy/":"CRM","https://potok.io/tariffs_potok/":"HR HRM ATS","https://huntflow.ru/price":"HR ATS","https://www.directum.ru/price":"ЭДО","https://kontur.ru/diadoc/price":"ЭДО","https://vds.selectel.ru/ru/pricing.html":"инфраструктура","https://career.habr.com/salaries":"зарплаты","https://botpress.com/pricing":"ии-агенты","https://www.voiceflow.com/pricing":"ии-агенты","https://www.ankr.com/rpc/pricing/":"блокчейн","https://getblock.io/pricing/":"блокчейн","https://nownodes.io/pricing":"блокчейн","https://htmlacademy.ru/intensive/htmlcss":"онлайн-школы","https://stepik.org/catalog":"онлайн-школы","https://otus.ru/":"онлайн-школы","https://www.keysystems.ru/products/":"закупки","https://budget.gov.ru/":"закупки","https://zakupki.gov.ru/epz/main/public/home.html":"закупки"}'
+      KONTUR_WEB_RESEARCH_SEARCH_URL: ${DEMO_SEARCH_URL:-}
+  worker:
+    environment: *market-research
+  research-worker:
+    environment:
+      <<: *market-research
+      KONTUR_ENVIRONMENT: test
+      KONTUR_PROTOTYPE_FINANCE_ENABLED: ${DEMO_EXPERIMENTS:-false}
+      KONTUR_RESEARCH_ENABLED: "true"
+      KONTUR_RESEARCH_OWNER: ${DEMO_OWNER_ID:?}
+      KONTUR_DATABASE_URL: postgresql+psycopg://kontur_app:${POSTGRES_APP_PASSWORD:?}@postgres:5432/kontur_test_f064
+      KONTUR_REDIS_URL: redis://redis:6379/14
+networks:
+  research-egress:
+    ipam:
+      config:
+        - subnet: ${DEMO_RESEARCH_SUBNET:-10.253.240.0/28}

@@ -1,0 +1,52 @@
+direction: right
+
+classes: {
+  box: {
+    style.fill: "#172A46"
+    style.stroke: "#60A5FA"
+    style.font-color: "#FFFFFF"
+    style.border-radius: 8
+  }
+}
+
+ui: "Frontend React" {
+  class: box
+}
+api: "FastAPI" {
+  class: box
+}
+work: "Workers" {
+  class: box
+}
+research: "Web Research" {
+  class: box
+}
+db: "PostgreSQL" {
+  class: box
+}
+files: "Файлы" {
+  class: box
+}
+queue: "Redis предложен" {
+  class: box
+}
+gateway: "AI Gateway" {
+  class: box
+}
+polza: "Polza.ai" {
+  class: box
+}
+fin: "Движок" {
+  class: box
+}
+
+ui -> api: "HTTPS"
+api -> db: "версии"
+api -> queue: "задачи"
+queue -> work: "доставка"
+work -> research: "поиск"
+work -> gateway: "запрос"
+gateway -> polza: "провайдер"
+work -> fin: "snapshot"
+fin -> db: "результат"
+work -> files: "документы"

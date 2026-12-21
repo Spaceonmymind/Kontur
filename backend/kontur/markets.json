@@ -1,0 +1,1470 @@
+{
+  "version": "f8e3418efd7fcd358012764b1db4ec9b57280a9ea1add46a1d54f12af7adc7ae",
+  "markets": {
+    "ai_agents": {
+      "sheet": "ИИ и агенты",
+      "fields": {
+        "PAM_UNITS_INPUT": {
+          "row": 7,
+          "label": "Потенциальные единицы спроса",
+          "unit": "клиентов",
+          "base": 100000,
+          "rule": "growth",
+          "rate": 0.05,
+          "formulas": [
+            "=E7*(1+$J$7)",
+            "=F7*(1+$J$7)",
+            "=G7*(1+$J$7)",
+            "=H7*(1+$J$7)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "PAM_ANNUAL_SPEND": {
+          "row": 8,
+          "label": "Средние годовые расходы единицы спроса на решение проблемы",
+          "unit": "₽/год",
+          "base": 1000000,
+          "rule": "growth",
+          "rate": 0.04,
+          "formulas": [
+            "=E8*(1+$J$8)",
+            "=F8*(1+$J$8)",
+            "=G8*(1+$J$8)",
+            "=H8*(1+$J$8)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "TAM_PRODUCT_FIT": {
+          "row": 9,
+          "label": "Применимость класса продукта",
+          "unit": "%",
+          "base": 0.35,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$9",
+            "=$E$9",
+            "=$E$9",
+            "=$E$9"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "TAM_GEO_FIT": {
+          "row": 10,
+          "label": "Доля выбранной географии",
+          "unit": "%",
+          "base": 1,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$10",
+            "=$E$10",
+            "=$E$10",
+            "=$E$10"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SAM_SEGMENT_FIT": {
+          "row": 11,
+          "label": "Доля целевого сегмента",
+          "unit": "%",
+          "base": 0.4,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$11",
+            "=$E$11",
+            "=$E$11",
+            "=$E$11"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SAM_TECH_FIT": {
+          "row": 12,
+          "label": "Техническая готовность",
+          "unit": "%",
+          "base": 0.8,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$12",
+            "=$E$12",
+            "=$E$12",
+            "=$E$12"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SAM_CHANNEL_ACCESS": {
+          "row": 13,
+          "label": "Доступность через каналы продаж",
+          "unit": "%",
+          "base": 0.75,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$13",
+            "=$E$13",
+            "=$E$13",
+            "=$E$13"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SOM_TARGET_SHARE": {
+          "row": 14,
+          "label": "Целевая доля SAM",
+          "unit": "%",
+          "base": 0.005,
+          "rule": "growth",
+          "rate": 0.5,
+          "formulas": [
+            "=E14*(1+$J$14)",
+            "=F14*(1+$J$14)",
+            "=G14*(1+$J$14)",
+            "=H14*(1+$J$14)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SALES_CAPACITY": {
+          "row": 15,
+          "label": "Мощность продаж и удержания",
+          "unit": "клиентов",
+          "base": 100,
+          "rule": "growth",
+          "rate": 0.75,
+          "formulas": [
+            "=E15*(1+$J$15)",
+            "=F15*(1+$J$15)",
+            "=G15*(1+$J$15)",
+            "=H15*(1+$J$15)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "DELIVERY_CAPACITY": {
+          "row": 16,
+          "label": "Мощность внедрения и поддержки",
+          "unit": "клиентов",
+          "base": 80,
+          "rule": "growth",
+          "rate": 0.85,
+          "formulas": [
+            "=E16*(1+$J$16)",
+            "=F16*(1+$J$16)",
+            "=G16*(1+$J$16)",
+            "=H16*(1+$J$16)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "PLAN_REALIZATION": {
+          "row": 17,
+          "label": "Коэффициент реализации SOM",
+          "unit": "%",
+          "base": 0.8,
+          "rule": "capped",
+          "rate": 0.05,
+          "formulas": [
+            "=MIN(1,E17*(1+$J$17))",
+            "=MIN(1,F17*(1+$J$17))",
+            "=MIN(1,G17*(1+$J$17))",
+            "=MIN(1,H17*(1+$J$17))"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "AI_AGENTS_PER_CLIENT": {
+          "row": 20,
+          "label": "Активные агенты на одного клиента",
+          "unit": "агентов/клиента",
+          "base": 2,
+          "rule": "growth",
+          "rate": 0.25,
+          "formulas": [
+            "=E20*(1+$J$20)",
+            "=F20*(1+$J$20)",
+            "=G20*(1+$J$20)",
+            "=H20*(1+$J$20)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "AI_TASKS_AGENT_MONTH": {
+          "row": 21,
+          "label": "Задачи на одного агента в месяц",
+          "unit": "задач/мес.",
+          "base": 2000,
+          "rule": "growth",
+          "rate": 0.1,
+          "formulas": [
+            "=E21*(1+$J$21)",
+            "=F21*(1+$J$21)",
+            "=G21*(1+$J$21)",
+            "=H21*(1+$J$21)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "AI_PAID_TASK_SHARE": {
+          "row": 22,
+          "label": "Доля платных задач",
+          "unit": "%",
+          "base": 0.9,
+          "rule": "capped",
+          "rate": 0.005,
+          "formulas": [
+            "=MIN(1,E22*(1+$J$22))",
+            "=MIN(1,F22*(1+$J$22))",
+            "=MIN(1,G22*(1+$J$22))",
+            "=MIN(1,H22*(1+$J$22))"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "AI_PRICE_PAID_TASK": {
+          "row": 23,
+          "label": "Средняя цена платной задачи",
+          "unit": "₽/задачу",
+          "base": 1,
+          "rule": "growth",
+          "rate": 0.02,
+          "formulas": [
+            "=E23*(1+$J$23)",
+            "=F23*(1+$J$23)",
+            "=G23*(1+$J$23)",
+            "=H23*(1+$J$23)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "AI_VAR_COST_ALL_TASK": {
+          "row": 24,
+          "label": "Переменные затраты на одну задачу",
+          "unit": "₽/задачу",
+          "base": 0.35,
+          "rule": "growth",
+          "rate": -0.04,
+          "formulas": [
+            "=E24*(1+$J$24)",
+            "=F24*(1+$J$24)",
+            "=G24*(1+$J$24)",
+            "=H24*(1+$J$24)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "AI_IMPLEMENTATION_FEE": {
+          "row": 25,
+          "label": "Разовая выручка за внедрение нового клиента",
+          "unit": "₽/клиента",
+          "base": 150000,
+          "rule": "growth",
+          "rate": 0,
+          "formulas": [
+            "=E25*(1+$J$25)",
+            "=F25*(1+$J$25)",
+            "=G25*(1+$J$25)",
+            "=H25*(1+$J$25)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        }
+      }
+    },
+    "data_api": {
+      "sheet": "Данные и API",
+      "fields": {
+        "PAM_UNITS_INPUT": {
+          "row": 7,
+          "label": "Потенциальные единицы спроса",
+          "unit": "клиентов",
+          "base": 50000,
+          "rule": "growth",
+          "rate": 0.06,
+          "formulas": [
+            "=E7*(1+$J$7)",
+            "=F7*(1+$J$7)",
+            "=G7*(1+$J$7)",
+            "=H7*(1+$J$7)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "PAM_ANNUAL_SPEND": {
+          "row": 8,
+          "label": "Средние годовые расходы единицы спроса на решение проблемы",
+          "unit": "₽/год",
+          "base": 600000,
+          "rule": "growth",
+          "rate": 0.05,
+          "formulas": [
+            "=E8*(1+$J$8)",
+            "=F8*(1+$J$8)",
+            "=G8*(1+$J$8)",
+            "=H8*(1+$J$8)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "TAM_PRODUCT_FIT": {
+          "row": 9,
+          "label": "Применимость класса продукта",
+          "unit": "%",
+          "base": 0.45,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$9",
+            "=$E$9",
+            "=$E$9",
+            "=$E$9"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "TAM_GEO_FIT": {
+          "row": 10,
+          "label": "Доля выбранной географии",
+          "unit": "%",
+          "base": 1,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$10",
+            "=$E$10",
+            "=$E$10",
+            "=$E$10"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SAM_SEGMENT_FIT": {
+          "row": 11,
+          "label": "Доля целевого сегмента",
+          "unit": "%",
+          "base": 0.5,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$11",
+            "=$E$11",
+            "=$E$11",
+            "=$E$11"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SAM_TECH_FIT": {
+          "row": 12,
+          "label": "Техническая готовность",
+          "unit": "%",
+          "base": 0.85,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$12",
+            "=$E$12",
+            "=$E$12",
+            "=$E$12"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SAM_CHANNEL_ACCESS": {
+          "row": 13,
+          "label": "Доступность через каналы продаж",
+          "unit": "%",
+          "base": 0.8,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$13",
+            "=$E$13",
+            "=$E$13",
+            "=$E$13"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SOM_TARGET_SHARE": {
+          "row": 14,
+          "label": "Целевая доля SAM",
+          "unit": "%",
+          "base": 0.004,
+          "rule": "growth",
+          "rate": 0.45,
+          "formulas": [
+            "=E14*(1+$J$14)",
+            "=F14*(1+$J$14)",
+            "=G14*(1+$J$14)",
+            "=H14*(1+$J$14)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SALES_CAPACITY": {
+          "row": 15,
+          "label": "Мощность продаж и удержания",
+          "unit": "клиентов",
+          "base": 120,
+          "rule": "growth",
+          "rate": 0.65,
+          "formulas": [
+            "=E15*(1+$J$15)",
+            "=F15*(1+$J$15)",
+            "=G15*(1+$J$15)",
+            "=H15*(1+$J$15)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "DELIVERY_CAPACITY": {
+          "row": 16,
+          "label": "Мощность внедрения и поддержки",
+          "unit": "клиентов",
+          "base": 100,
+          "rule": "growth",
+          "rate": 0.7,
+          "formulas": [
+            "=E16*(1+$J$16)",
+            "=F16*(1+$J$16)",
+            "=G16*(1+$J$16)",
+            "=H16*(1+$J$16)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "PLAN_REALIZATION": {
+          "row": 17,
+          "label": "Коэффициент реализации SOM",
+          "unit": "%",
+          "base": 0.8,
+          "rule": "capped",
+          "rate": 0.04,
+          "formulas": [
+            "=MIN(1,E17*(1+$J$17))",
+            "=MIN(1,F17*(1+$J$17))",
+            "=MIN(1,G17*(1+$J$17))",
+            "=MIN(1,H17*(1+$J$17))"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "DATA_API_CALLS_CLIENT_MONTH": {
+          "row": 20,
+          "label": "API-запросы на клиента в месяц",
+          "unit": "запросов/мес.",
+          "base": 12000,
+          "rule": "growth",
+          "rate": 0.08,
+          "formulas": [
+            "=E20*(1+$J$20)",
+            "=F20*(1+$J$20)",
+            "=G20*(1+$J$20)",
+            "=H20*(1+$J$20)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "DATA_PRICE_CALL": {
+          "row": 21,
+          "label": "Средняя цена полезного API-запроса",
+          "unit": "₽/запрос",
+          "base": 0.08,
+          "rule": "growth",
+          "rate": 0.02,
+          "formulas": [
+            "=E21*(1+$J$21)",
+            "=F21*(1+$J$21)",
+            "=G21*(1+$J$21)",
+            "=H21*(1+$J$21)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "DATA_SUBSCRIPTION_MONTH": {
+          "row": 22,
+          "label": "Подписка на клиента в месяц",
+          "unit": "₽/мес.",
+          "base": 25000,
+          "rule": "growth",
+          "rate": 0.03,
+          "formulas": [
+            "=E22*(1+$J$22)",
+            "=F22*(1+$J$22)",
+            "=G22*(1+$J$22)",
+            "=H22*(1+$J$22)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "DATA_USABLE_SHARE": {
+          "row": 23,
+          "label": "Доля полезных или сопоставленных записей",
+          "unit": "%",
+          "base": 0.92,
+          "rule": "capped",
+          "rate": 0.01,
+          "formulas": [
+            "=MIN(1,E23*(1+$J$23))",
+            "=MIN(1,F23*(1+$J$23))",
+            "=MIN(1,G23*(1+$J$23))",
+            "=MIN(1,H23*(1+$J$23))"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "DATA_PROCESSING_COST_CALL": {
+          "row": 24,
+          "label": "Очистка и обогащение одного запроса",
+          "unit": "₽/запрос",
+          "base": 0.02,
+          "rule": "growth",
+          "rate": -0.03,
+          "formulas": [
+            "=E24*(1+$J$24)",
+            "=F24*(1+$J$24)",
+            "=G24*(1+$J$24)",
+            "=H24*(1+$J$24)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "DATA_STORAGE_COST_CLIENT_MONTH": {
+          "row": 25,
+          "label": "Хранение и передача данных на клиента",
+          "unit": "₽/мес.",
+          "base": 4000,
+          "rule": "growth",
+          "rate": 0.05,
+          "formulas": [
+            "=E25*(1+$J$25)",
+            "=F25*(1+$J$25)",
+            "=G25*(1+$J$25)",
+            "=H25*(1+$J$25)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "DATA_SOURCE_COST_SHARE": {
+          "row": 26,
+          "label": "Приобретение исходных данных",
+          "unit": "% выручки",
+          "base": 0.1,
+          "rule": "growth",
+          "rate": 0,
+          "formulas": [
+            "=E26*(1+$J$26)",
+            "=F26*(1+$J$26)",
+            "=G26*(1+$J$26)",
+            "=H26*(1+$J$26)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        }
+      }
+    },
+    "blockchain": {
+      "sheet": "Блокчейн",
+      "fields": {
+        "PAM_UNITS_INPUT": {
+          "row": 7,
+          "label": "Потенциальные единицы спроса",
+          "unit": "участников",
+          "base": 20000,
+          "rule": "growth",
+          "rate": 0.08,
+          "formulas": [
+            "=E7*(1+$J$7)",
+            "=F7*(1+$J$7)",
+            "=G7*(1+$J$7)",
+            "=H7*(1+$J$7)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "PAM_ANNUAL_SPEND": {
+          "row": 8,
+          "label": "Средние годовые расходы единицы спроса на решение проблемы",
+          "unit": "₽/год",
+          "base": 2000000,
+          "rule": "growth",
+          "rate": 0.05,
+          "formulas": [
+            "=E8*(1+$J$8)",
+            "=F8*(1+$J$8)",
+            "=G8*(1+$J$8)",
+            "=H8*(1+$J$8)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "TAM_PRODUCT_FIT": {
+          "row": 9,
+          "label": "Применимость класса продукта",
+          "unit": "%",
+          "base": 0.5,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$9",
+            "=$E$9",
+            "=$E$9",
+            "=$E$9"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "TAM_GEO_FIT": {
+          "row": 10,
+          "label": "Доля выбранной географии",
+          "unit": "%",
+          "base": 1,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$10",
+            "=$E$10",
+            "=$E$10",
+            "=$E$10"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SAM_SEGMENT_FIT": {
+          "row": 11,
+          "label": "Доля целевого сегмента",
+          "unit": "%",
+          "base": 0.55,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$11",
+            "=$E$11",
+            "=$E$11",
+            "=$E$11"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SAM_TECH_FIT": {
+          "row": 12,
+          "label": "Техническая готовность",
+          "unit": "%",
+          "base": 0.75,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$12",
+            "=$E$12",
+            "=$E$12",
+            "=$E$12"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SAM_CHANNEL_ACCESS": {
+          "row": 13,
+          "label": "Доступность через каналы продаж",
+          "unit": "%",
+          "base": 0.7,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$13",
+            "=$E$13",
+            "=$E$13",
+            "=$E$13"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SOM_TARGET_SHARE": {
+          "row": 14,
+          "label": "Целевая доля SAM",
+          "unit": "%",
+          "base": 0.01,
+          "rule": "growth",
+          "rate": 0.4,
+          "formulas": [
+            "=E14*(1+$J$14)",
+            "=F14*(1+$J$14)",
+            "=G14*(1+$J$14)",
+            "=H14*(1+$J$14)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SALES_CAPACITY": {
+          "row": 15,
+          "label": "Мощность продаж и удержания",
+          "unit": "участников",
+          "base": 60,
+          "rule": "growth",
+          "rate": 0.6,
+          "formulas": [
+            "=E15*(1+$J$15)",
+            "=F15*(1+$J$15)",
+            "=G15*(1+$J$15)",
+            "=H15*(1+$J$15)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "DELIVERY_CAPACITY": {
+          "row": 16,
+          "label": "Мощность внедрения и поддержки",
+          "unit": "участников",
+          "base": 50,
+          "rule": "growth",
+          "rate": 0.6,
+          "formulas": [
+            "=E16*(1+$J$16)",
+            "=F16*(1+$J$16)",
+            "=G16*(1+$J$16)",
+            "=H16*(1+$J$16)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "PLAN_REALIZATION": {
+          "row": 17,
+          "label": "Коэффициент реализации SOM",
+          "unit": "%",
+          "base": 0.75,
+          "rule": "capped",
+          "rate": 0.04,
+          "formulas": [
+            "=MIN(1,E17*(1+$J$17))",
+            "=MIN(1,F17*(1+$J$17))",
+            "=MIN(1,G17*(1+$J$17))",
+            "=MIN(1,H17*(1+$J$17))"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "CHAIN_TX_PARTICIPANT_MONTH": {
+          "row": 20,
+          "label": "Транзакции на участника в месяц",
+          "unit": "транзакций/мес.",
+          "base": 300,
+          "rule": "growth",
+          "rate": 0.12,
+          "formulas": [
+            "=E20*(1+$J$20)",
+            "=F20*(1+$J$20)",
+            "=G20*(1+$J$20)",
+            "=H20*(1+$J$20)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "CHAIN_TX_FEE": {
+          "row": 21,
+          "label": "Комиссия проекта за транзакцию",
+          "unit": "₽/транзакцию",
+          "base": 2,
+          "rule": "growth",
+          "rate": 0.02,
+          "formulas": [
+            "=E21*(1+$J$21)",
+            "=F21*(1+$J$21)",
+            "=G21*(1+$J$21)",
+            "=H21*(1+$J$21)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "CHAIN_NODE_FEE_MONTH": {
+          "row": 22,
+          "label": "Абонентская плата за узел в месяц",
+          "unit": "₽/узел/мес.",
+          "base": 100000,
+          "rule": "growth",
+          "rate": 0.03,
+          "formulas": [
+            "=E22*(1+$J$22)",
+            "=F22*(1+$J$22)",
+            "=G22*(1+$J$22)",
+            "=H22*(1+$J$22)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "CHAIN_NODES_PER_PARTICIPANT": {
+          "row": 23,
+          "label": "Среднее число узлов на участника",
+          "unit": "узлов/участника",
+          "base": 0.2,
+          "rule": "growth",
+          "rate": 0,
+          "formulas": [
+            "=E23*(1+$J$23)",
+            "=F23*(1+$J$23)",
+            "=G23*(1+$J$23)",
+            "=H23*(1+$J$23)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "CHAIN_NODE_COST_MONTH": {
+          "row": 24,
+          "label": "Эксплуатация одного узла в месяц",
+          "unit": "₽/узел/мес.",
+          "base": 60000,
+          "rule": "growth",
+          "rate": 0.04,
+          "formulas": [
+            "=E24*(1+$J$24)",
+            "=F24*(1+$J$24)",
+            "=G24*(1+$J$24)",
+            "=H24*(1+$J$24)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "CHAIN_SECURITY_AUDIT_YEAR": {
+          "row": 25,
+          "label": "Аудит безопасности и смарт-контрактов",
+          "unit": "₽/год",
+          "base": 1000000,
+          "rule": "growth",
+          "rate": 0.05,
+          "formulas": [
+            "=E25*(1+$J$25)",
+            "=F25*(1+$J$25)",
+            "=G25*(1+$J$25)",
+            "=H25*(1+$J$25)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        }
+      }
+    },
+    "edtech": {
+      "sheet": "EdTech",
+      "fields": {
+        "PAM_UNITS_INPUT": {
+          "row": 7,
+          "label": "Потенциальные единицы спроса",
+          "unit": "обучающихся",
+          "base": 2000000,
+          "rule": "growth",
+          "rate": 0.04,
+          "formulas": [
+            "=E7*(1+$J$7)",
+            "=F7*(1+$J$7)",
+            "=G7*(1+$J$7)",
+            "=H7*(1+$J$7)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "PAM_ANNUAL_SPEND": {
+          "row": 8,
+          "label": "Средние годовые расходы единицы спроса на решение проблемы",
+          "unit": "₽/год",
+          "base": 100000,
+          "rule": "growth",
+          "rate": 0.03,
+          "formulas": [
+            "=E8*(1+$J$8)",
+            "=F8*(1+$J$8)",
+            "=G8*(1+$J$8)",
+            "=H8*(1+$J$8)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "TAM_PRODUCT_FIT": {
+          "row": 9,
+          "label": "Применимость класса продукта",
+          "unit": "%",
+          "base": 0.45,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$9",
+            "=$E$9",
+            "=$E$9",
+            "=$E$9"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "TAM_GEO_FIT": {
+          "row": 10,
+          "label": "Доля выбранной географии",
+          "unit": "%",
+          "base": 1,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$10",
+            "=$E$10",
+            "=$E$10",
+            "=$E$10"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SAM_SEGMENT_FIT": {
+          "row": 11,
+          "label": "Доля целевого сегмента",
+          "unit": "%",
+          "base": 0.25,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$11",
+            "=$E$11",
+            "=$E$11",
+            "=$E$11"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SAM_TECH_FIT": {
+          "row": 12,
+          "label": "Техническая готовность",
+          "unit": "%",
+          "base": 0.85,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$12",
+            "=$E$12",
+            "=$E$12",
+            "=$E$12"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SAM_CHANNEL_ACCESS": {
+          "row": 13,
+          "label": "Доступность через каналы продаж",
+          "unit": "%",
+          "base": 0.6,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$13",
+            "=$E$13",
+            "=$E$13",
+            "=$E$13"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SOM_TARGET_SHARE": {
+          "row": 14,
+          "label": "Целевая доля SAM",
+          "unit": "%",
+          "base": 0.001,
+          "rule": "growth",
+          "rate": 0.35,
+          "formulas": [
+            "=E14*(1+$J$14)",
+            "=F14*(1+$J$14)",
+            "=G14*(1+$J$14)",
+            "=H14*(1+$J$14)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SALES_CAPACITY": {
+          "row": 15,
+          "label": "Мощность продаж и удержания",
+          "unit": "обучающихся",
+          "base": 1500,
+          "rule": "growth",
+          "rate": 0.5,
+          "formulas": [
+            "=E15*(1+$J$15)",
+            "=F15*(1+$J$15)",
+            "=G15*(1+$J$15)",
+            "=H15*(1+$J$15)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "DELIVERY_CAPACITY": {
+          "row": 16,
+          "label": "Мощность внедрения и поддержки",
+          "unit": "обучающихся",
+          "base": 1200,
+          "rule": "growth",
+          "rate": 0.5,
+          "formulas": [
+            "=E16*(1+$J$16)",
+            "=F16*(1+$J$16)",
+            "=G16*(1+$J$16)",
+            "=H16*(1+$J$16)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "PLAN_REALIZATION": {
+          "row": 17,
+          "label": "Коэффициент реализации SOM",
+          "unit": "%",
+          "base": 0.75,
+          "rule": "capped",
+          "rate": 0.03,
+          "formulas": [
+            "=MIN(1,E17*(1+$J$17))",
+            "=MIN(1,F17*(1+$J$17))",
+            "=MIN(1,G17*(1+$J$17))",
+            "=MIN(1,H17*(1+$J$17))"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "EDU_COURSE_PRICE": {
+          "row": 20,
+          "label": "Средняя цена основного курса",
+          "unit": "₽/курс",
+          "base": 60000,
+          "rule": "growth",
+          "rate": 0.05,
+          "formulas": [
+            "=E20*(1+$J$20)",
+            "=F20*(1+$J$20)",
+            "=G20*(1+$J$20)",
+            "=H20*(1+$J$20)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "EDU_REFUND_RATE": {
+          "row": 21,
+          "label": "Доля возвратов",
+          "unit": "%",
+          "base": 0.08,
+          "rule": "growth",
+          "rate": 0,
+          "formulas": [
+            "=E21*(1+$J$21)",
+            "=F21*(1+$J$21)",
+            "=G21*(1+$J$21)",
+            "=H21*(1+$J$21)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "EDU_RENEWAL_RATE": {
+          "row": 22,
+          "label": "Доля обучающихся с продлением",
+          "unit": "%",
+          "base": 0.45,
+          "rule": "capped",
+          "rate": 0.02,
+          "formulas": [
+            "=MIN(1,E22*(1+$J$22))",
+            "=MIN(1,F22*(1+$J$22))",
+            "=MIN(1,G22*(1+$J$22))",
+            "=MIN(1,H22*(1+$J$22))"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "EDU_RENEWAL_PRICE": {
+          "row": 23,
+          "label": "Средняя цена продления",
+          "unit": "₽/продление",
+          "base": 40000,
+          "rule": "growth",
+          "rate": 0.04,
+          "formulas": [
+            "=E23*(1+$J$23)",
+            "=F23*(1+$J$23)",
+            "=G23*(1+$J$23)",
+            "=H23*(1+$J$23)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "EDU_TEACHER_CAPACITY": {
+          "row": 24,
+          "label": "Обучающихся на одного преподавателя",
+          "unit": "человек",
+          "base": 120,
+          "rule": "growth",
+          "rate": 0,
+          "formulas": [
+            "=E24*(1+$J$24)",
+            "=F24*(1+$J$24)",
+            "=G24*(1+$J$24)",
+            "=H24*(1+$J$24)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "EDU_TEACHER_COST_MONTH": {
+          "row": 25,
+          "label": "Стоимость преподавателя в месяц",
+          "unit": "₽/мес.",
+          "base": 80000,
+          "rule": "growth",
+          "rate": 0.06,
+          "formulas": [
+            "=E25*(1+$J$25)",
+            "=F25*(1+$J$25)",
+            "=G25*(1+$J$25)",
+            "=H25*(1+$J$25)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "EDU_CONTENT_COST_YEAR": {
+          "row": 26,
+          "label": "Разработка и обновление контента",
+          "unit": "₽/год",
+          "base": 3000000,
+          "rule": "growth",
+          "rate": 0.1,
+          "formulas": [
+            "=E26*(1+$J$26)",
+            "=F26*(1+$J$26)",
+            "=G26*(1+$J$26)",
+            "=H26*(1+$J$26)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "EDU_PLATFORM_COST_LEARNER_MONTH": {
+          "row": 27,
+          "label": "Платформа на обучающегося в месяц",
+          "unit": "₽/мес.",
+          "base": 300,
+          "rule": "growth",
+          "rate": -0.02,
+          "formulas": [
+            "=E27*(1+$J$27)",
+            "=F27*(1+$J$27)",
+            "=G27*(1+$J$27)",
+            "=H27*(1+$J$27)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        }
+      }
+    },
+    "govtech_finance": {
+      "sheet": "GovTech",
+      "fields": {
+        "PAM_UNITS_INPUT": {
+          "row": 7,
+          "label": "Потенциальные единицы спроса",
+          "unit": "инициатив",
+          "base": 5000,
+          "rule": "growth",
+          "rate": 0.03,
+          "formulas": [
+            "=E7*(1+$J$7)",
+            "=F7*(1+$J$7)",
+            "=G7*(1+$J$7)",
+            "=H7*(1+$J$7)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "PAM_ANNUAL_SPEND": {
+          "row": 8,
+          "label": "Средние годовые расходы единицы спроса на решение проблемы",
+          "unit": "₽/год",
+          "base": 20000000,
+          "rule": "growth",
+          "rate": 0.04,
+          "formulas": [
+            "=E8*(1+$J$8)",
+            "=F8*(1+$J$8)",
+            "=G8*(1+$J$8)",
+            "=H8*(1+$J$8)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "TAM_PRODUCT_FIT": {
+          "row": 9,
+          "label": "Применимость класса продукта",
+          "unit": "%",
+          "base": 0.5,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$9",
+            "=$E$9",
+            "=$E$9",
+            "=$E$9"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "TAM_GEO_FIT": {
+          "row": 10,
+          "label": "Доля выбранной географии",
+          "unit": "%",
+          "base": 1,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$10",
+            "=$E$10",
+            "=$E$10",
+            "=$E$10"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SAM_SEGMENT_FIT": {
+          "row": 11,
+          "label": "Доля целевого сегмента",
+          "unit": "%",
+          "base": 0.45,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$11",
+            "=$E$11",
+            "=$E$11",
+            "=$E$11"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SAM_TECH_FIT": {
+          "row": 12,
+          "label": "Техническая готовность",
+          "unit": "%",
+          "base": 0.7,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$12",
+            "=$E$12",
+            "=$E$12",
+            "=$E$12"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SAM_CHANNEL_ACCESS": {
+          "row": 13,
+          "label": "Доступность через каналы продаж",
+          "unit": "%",
+          "base": 0.65,
+          "rule": "fixed",
+          "rate": "фикс.",
+          "formulas": [
+            "=$E$13",
+            "=$E$13",
+            "=$E$13",
+            "=$E$13"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SOM_TARGET_SHARE": {
+          "row": 14,
+          "label": "Целевая доля SAM",
+          "unit": "%",
+          "base": 0.01,
+          "rule": "growth",
+          "rate": 0.25,
+          "formulas": [
+            "=E14*(1+$J$14)",
+            "=F14*(1+$J$14)",
+            "=G14*(1+$J$14)",
+            "=H14*(1+$J$14)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "SALES_CAPACITY": {
+          "row": 15,
+          "label": "Мощность продаж и удержания",
+          "unit": "инициатив",
+          "base": 20,
+          "rule": "growth",
+          "rate": 0.3,
+          "formulas": [
+            "=E15*(1+$J$15)",
+            "=F15*(1+$J$15)",
+            "=G15*(1+$J$15)",
+            "=H15*(1+$J$15)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "DELIVERY_CAPACITY": {
+          "row": 16,
+          "label": "Мощность внедрения и поддержки",
+          "unit": "инициатив",
+          "base": 12,
+          "rule": "growth",
+          "rate": 0.25,
+          "formulas": [
+            "=E16*(1+$J$16)",
+            "=F16*(1+$J$16)",
+            "=G16*(1+$J$16)",
+            "=H16*(1+$J$16)"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "PLAN_REALIZATION": {
+          "row": 17,
+          "label": "Коэффициент реализации SOM",
+          "unit": "%",
+          "base": 0.7,
+          "rule": "capped",
+          "rate": 0.03,
+          "formulas": [
+            "=MIN(1,E17*(1+$J$17))",
+            "=MIN(1,F17*(1+$J$17))",
+            "=MIN(1,G17*(1+$J$17))",
+            "=MIN(1,H17*(1+$J$17))"
+          ],
+          "source": "Условный пример; заменить данными проекта",
+          "status": "illustrative"
+        },
+        "GOV_CONTRACT_VALUE": {
+          "row": 20,
+          "label": "Средняя стоимость контракта",
+          "unit": "₽/контракт",
+          "base": 30000000,
+          "rule": "growth",
+          "rate": 0.05,
+          "formulas": [
+            "=E20*(1+$J$20)",
+            "=F20*(1+$J$20)",
+            "=G20*(1+$J$20)",
+            "=H20*(1+$J$20)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "GOV_FUNDING_PROB": {
+          "row": 21,
+          "label": "Вероятность финансирования инициативы",
+          "unit": "%",
+          "base": 0.7,
+          "rule": "growth",
+          "rate": 0,
+          "formulas": [
+            "=E21*(1+$J$21)",
+            "=F21*(1+$J$21)",
+            "=G21*(1+$J$21)",
+            "=H21*(1+$J$21)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "GOV_WIN_PROB": {
+          "row": 22,
+          "label": "Вероятность победы в закупке",
+          "unit": "%",
+          "base": 0.25,
+          "rule": "capped",
+          "rate": 0.02,
+          "formulas": [
+            "=MIN(1,E22*(1+$J$22))",
+            "=MIN(1,F22*(1+$J$22))",
+            "=MIN(1,G22*(1+$J$22))",
+            "=MIN(1,H22*(1+$J$22))"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "GOV_ACCEPTED_STAGES": {
+          "row": 23,
+          "label": "Принятые этапы по контракту",
+          "unit": "этапов",
+          "base": 3,
+          "rule": "growth",
+          "rate": 0,
+          "formulas": [
+            "=E23*(1+$J$23)",
+            "=F23*(1+$J$23)",
+            "=G23*(1+$J$23)",
+            "=H23*(1+$J$23)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "GOV_TOTAL_STAGES": {
+          "row": 24,
+          "label": "Всего этапов по контракту",
+          "unit": "этапов",
+          "base": 4,
+          "rule": "growth",
+          "rate": 0,
+          "formulas": [
+            "=E24*(1+$J$24)",
+            "=F24*(1+$J$24)",
+            "=G24*(1+$J$24)",
+            "=H24*(1+$J$24)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "GOV_DELIVERY_COST_STAGE": {
+          "row": 25,
+          "label": "Затраты на реализацию этапа",
+          "unit": "₽/этап",
+          "base": 4000000,
+          "rule": "growth",
+          "rate": 0.05,
+          "formulas": [
+            "=E25*(1+$J$25)",
+            "=F25*(1+$J$25)",
+            "=G25*(1+$J$25)",
+            "=H25*(1+$J$25)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "GOV_SUPPORT_FEE_RATE": {
+          "row": 26,
+          "label": "Годовое сопровождение",
+          "unit": "% признанной выручки",
+          "base": 0.12,
+          "rule": "growth",
+          "rate": 0,
+          "formulas": [
+            "=E26*(1+$J$26)",
+            "=F26*(1+$J$26)",
+            "=G26*(1+$J$26)",
+            "=H26*(1+$J$26)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        },
+        "GOV_SUPPORT_COST_RATE": {
+          "row": 27,
+          "label": "Себестоимость сопровождения",
+          "unit": "% признанной выручки",
+          "base": 0.03,
+          "rule": "growth",
+          "rate": 0,
+          "formulas": [
+            "=E27*(1+$J$27)",
+            "=F27*(1+$J$27)",
+            "=G27*(1+$J$27)",
+            "=H27*(1+$J$27)"
+          ],
+          "source": "Условное допущение модуля",
+          "status": "illustrative"
+        }
+      }
+    }
+  }
+}

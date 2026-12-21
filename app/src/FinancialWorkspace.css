@@ -1,0 +1,231 @@
+.fw-control,
+.fw-box,
+.fw-scroll,
+.fw-method {
+  min-width: 0;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  padding: 16px;
+}
+.fw-control,
+.fw-control > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fw-control {
+  justify-content: space-between;
+}
+.fw-control p {
+  width: 100%;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0 !important;
+}
+.fw-control .button {
+  min-height: 36px;
+  font-size: 13px;
+  padding: 7px 12px;
+}
+.fw-control select {
+  max-width: 100%;
+}
+.fw-stats,
+.fw-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+.fw-charts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.fw-box h3 {
+  margin: 4px 0 12px;
+  font-size: 16px;
+}
+.fw-box > strong {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(17px, 1.35vw, 23px);
+  margin: 8px 0;
+}
+.fw-legend {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.fw-box dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 9px 0;
+  font-size: 14px;
+}
+.fw-box dt {
+  color: var(--text-secondary);
+}
+.fw-box dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.fw-scroll {
+  padding: 0;
+  max-height: 62vh;
+  overflow: auto;
+  max-width: 100%;
+  isolation: isolate;
+}
+.fw-scroll table {
+  border-spacing: 0;
+  border-collapse: separate;
+  width: 100%;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.fw-scroll :is(td, th) {
+  padding: 12px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-default);
+}
+.fw-scroll th {
+  position: sticky;
+  left: 0;
+  background: #1f2329;
+  z-index: 1;
+}
+.fw-scroll tr > :first-child {
+  min-width: clamp(115px, 20vw, 220px);
+  max-width: clamp(130px, 23vw, 300px);
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.fw-scroll thead th {
+  top: 0;
+  left: auto;
+  z-index: 2;
+  color: #c5cad1;
+}
+.fw-scroll thead th:first-child {
+  left: 0;
+  z-index: 3;
+}
+.fw-scroll tr:hover td,
+.fw-total td {
+  background: #24282e;
+}
+.fw-total {
+  font-weight: 700;
+}
+.fw-negative {
+  color: #ffa89a;
+}
+.fw-gantt {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  gap: 14px;
+  align-items: center;
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+.fw-gantt small {
+  display: block;
+  font-weight: 400;
+  margin-top: 6px;
+}
+.fw-gantt > div {
+  position: relative;
+  background: repeating-linear-gradient(
+    90deg,
+    #30343a 0 1px,
+    transparent 1px 20%
+  );
+  padding: 10px 0;
+}
+.fw-gantt span {
+  display: block;
+  background: #73bdb1;
+  height: 14px;
+  border-radius: 4px;
+}
+.fw-gantt i {
+  position: absolute;
+  height: 100%;
+  width: 2px;
+  top: 0;
+  background: var(--accent-amber);
+}
+.fw-accent {
+  color: var(--accent-amber);
+}
+.fw-method summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.fw-method p {
+  margin: 12px 0 0;
+  color: var(--text-secondary);
+}
+.research-model .panel label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.research-model .panel :is(input, select) {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 980px) {
+  .fw-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fw-gantt {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .fw-control,
+  .fw-box {
+    padding: 12px;
+  }
+  .fw-scroll :is(td, th) {
+    padding: 9px;
+  }
+}
+.research-model .fw-control select {
+  width: auto;
+  min-width: 140px;
+  padding: 8px 26px 8px 10px;
+  height: 38px;
+}
+.fw-control .product-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.fw-control .product-select select {
+  min-width: 115px;
+}
+.fw-control .button {
+  height: auto;
+}
+@media (min-width: 1200px) {
+  .fw-stats:has(> div:nth-child(6)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .fw-control > div:first-child,
+  .fw-control > div:first-child > * {
+    width: 100%;
+  }
+  .fw-control .product-select {
+    justify-content: space-between;
+  }
+}

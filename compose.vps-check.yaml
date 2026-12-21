@@ -1,0 +1,32 @@
+# Opt-in configuration check only. No public listener, AI credential or demo seed.
+# A private origin behind a separately provisioned HTTPS reverse proxy.
+name: kontur_preflight
+x-restart: &restart
+  restart: unless-stopped
+x-runtime: &runtime
+  <<: *restart
+  build:
+    target: runtime
+  environment:
+    KONTUR_ALLOW_REGISTRATION: "false"
+    KONTUR_COOKIE_SECURE: "true"
+    KONTUR_BUDGET_ENFORCEMENT: enabled
+    KONTUR_WEB_RESEARCH_ENABLED: "false"
+services:
+  postgres: *restart
+  redis: *restart
+  migrate:
+    build:
+      target: runtime
+  backend: *runtime
+  worker:
+    <<: *runtime
+    environment:
+      KONTUR_ALLOW_REGISTRATION: "false"
+      KONTUR_COOKIE_SECURE: "true"
+      KONTUR_BUDGET_ENFORCEMENT: enabled
+      KONTUR_WEB_RESEARCH_ENABLED: "false"
+      KONTUR_LIVE_AI_POLZA_KEY: ""
+    stop_grace_period: 15m
+  research-worker: *runtime
+  frontend: *restart

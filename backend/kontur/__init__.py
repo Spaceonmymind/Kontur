@@ -1,0 +1,1 @@
+"""KONTUR technical foundation."""

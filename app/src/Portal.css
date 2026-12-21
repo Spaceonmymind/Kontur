@@ -1,0 +1,53 @@
+.portal-shell { min-height: 100vh; background: var(--bg-canvas); color: var(--text-primary); }
+.portal-head { display:flex; align-items:center; gap:20px; padding: 14px 24px; border-bottom:1px solid var(--border-default); flex-wrap:wrap; }
+.portal-head strong, .portal-kicker { color:var(--accent-amber); font-family:'IBM Plex Mono',monospace; letter-spacing:.1em; }
+.portal-head span { color:var(--text-secondary); font-size:11px; }
+.portal-nav { display:flex; margin-left:auto; gap:16px; flex-wrap:wrap; }
+.portal-nav button,.portal-link { border:0; background:none; color:var(--accent-amber); cursor:pointer; }
+.portal-main { max-width:1400px; margin:auto; padding:32px 24px; }
+.portal-auth { max-width:440px; margin:9vh auto; padding:28px; border:1px solid var(--border-default); background:var(--bg-panel); }
+.portal-auth h1,.portal-main h1 { font-size:28px; margin:8px 0; }
+.portal-auth p,.portal-main p { color:var(--text-secondary); margin:10px 0; }
+.portal-auth form,.portal-form { display:grid; gap:12px; margin:20px 0; }
+.portal-auth label,.portal-form label,.portal-toolbar label { display:grid; gap:6px; color:var(--text-secondary); font-size:12px; }
+.portal-shell input,.portal-shell textarea { padding:9px; color:var(--text-primary); background:var(--input-bg); border:1px solid var(--border-default); min-width:0; }
+.portal-shell textarea { min-height:75px; }
+.portal-auth .portal-link { margin-top:12px; }
+.portal-error { color:var(--negative) !important; padding:10px; border:1px solid var(--negative); }
+.portal-alert { margin:12px 24px; }
+.portal-toolbar,.portal-actions { display:flex; gap:12px; align-items:end; margin:18px 0; flex-wrap:wrap; }
+.portal-grid { display:grid; grid-template-columns:minmax(220px,1fr) minmax(0,2fr); gap:18px; }
+.portal-grid section { border:1px solid var(--border-default); padding:18px; background:var(--bg-panel); }
+.portal-grid h2 { font-size:18px; margin-bottom:12px; }.portal-grid h3 { margin-top:22px; }
+.portal-project { display:flex; justify-content:space-between; width:100%; padding:12px; border:1px solid var(--border-default); background:var(--bg-canvas); color:var(--text-primary); text-align:left; }
+.portal-project span { color:var(--text-secondary); font-size:11px; }
+.portal-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--border-default); }
+.portal-demo { padding:12px 24px; color:var(--accent-amber); border-bottom:1px solid var(--border-default); }
+.portal-loading { padding:30px; }
+@media (max-width:700px) { .portal-grid { grid-template-columns:1fr; }.portal-auth { margin:20px; }.portal-nav { margin-left:0; } }
+.portal-workspace { border-top: 1px solid var(--border-default); margin-top: 28px; min-width: 0; overflow-wrap: anywhere; }
+.portal-workspace button, .portal-workspace select { max-width: 100%; }
+.portal-workspace select { padding: 8px; background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--border-default); }
+.portal-detail { border-bottom: 1px solid var(--border-default); padding: 10px 0; }
+.portal-detail summary { cursor: pointer; color: var(--accent-amber); }
+.portal-data { margin: 8px 0; font-size: 13px; }
+.portal-data dt { color: var(--text-secondary); font-weight: 500; }
+.portal-data dd { margin: 0 0 8px 12px; white-space: pre-wrap; }
+.portal-data-list { padding-inline-start: 18px; }
+.portal-table-scroll { overflow-x: auto; }
+.portal-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.portal-table td, .portal-table th { padding: 8px; border-bottom: 1px solid var(--border-default); }
+.portal-shell button:focus-visible, .portal-shell select:focus-visible, .portal-shell summary:focus-visible { outline: 2px solid var(--accent-amber); outline-offset: 3px; }
+.admin-panel h2, .admin-panel h3 { margin: 18px 0 10px; }
+.admin-panel .portal-table .portal-actions { margin: 0; align-items: center; }
+.admin-panel .admin-config { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 13ch; }
+.admin-panel nav [aria-current="page"] { border-color: var(--accent-amber); }
+
+.terminal-app [hidden] { display: none; }
+
+.terminal-app-directory, .terminal-app-directory .app-main { min-height: 0; }
+
+.portal-grid { grid-template-columns: minmax(0, 1fr); }
+.portal-grid[data-selected="false"] { max-width: 720px; }
+.portal-form[hidden] { display: none; }
+.iftp-page .portal-form { max-width: 58rem; }

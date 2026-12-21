@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {
+      "id": "CASE-01",
+      "name": "Базовый",
+      "inputs": "defaultInputs, base",
+      "expected_behavior": "Сопоставить 60 периодов и KPI с эталоном",
+      "expected_provenance": "XLSX сохранённый кэш; фактический Excel пересчёт не выполнен",
+      "current_environment": "TypeScript доступен; пересчёт Excel не доступен через проверенную автоматизацию",
+      "execution_status": "EXECUTED_TYPESCRIPT_CACHE_ONLY",
+      "actual_result": {
+        "comparisons": {
+          "count": 849,
+          "by_status": {
+            "WITHIN_CACHE_PRECISION": 840,
+            "DIFFERENT": 8,
+            "REFERENCE_MISSING": 1
+          }
+        }
+      },
+      "pass_claimed": false
+    },
+    {
+      "id": "CASE-02",
+      "name": "Порог ниже",
+      "inputs": "YTD = 518850000 − согласованный минимальный шаг",
+      "expected_behavior": "Excel D37: ниже порога исходный режим; сверить дату и накопление",
+      "expected_provenance": "Формула Excel D37; эталонный пересчёт не выполнен",
+      "current_environment": "TypeScript доступен; пересчёт Excel не доступен через проверенную автоматизацию",
+      "execution_status": "NOT_EXECUTED",
+      "actual_result": null,
+      "pass_claimed": false
+    },
+    {
+      "id": "CASE-03",
+      "name": "Порог точно",
+      "inputs": "YTD = 518850000",
+      "expected_behavior": "Excel D37: ОСН, TS `>` оставляет исходный режим; проверить численно",
+      "expected_provenance": "Статические выражения D37 и iftpModel.ts:219",
+      "current_environment": "TypeScript доступен; пересчёт Excel не доступен через проверенную автоматизацию",
+      "execution_status": "NOT_EXECUTED",
+      "actual_result": null,
+      "pass_claimed": false
+    },
+    {
+      "id": "CASE-04",
+      "name": "Порог выше",
+      "inputs": "YTD = 518850000 + согласованный минимальный шаг",
+      "expected_behavior": "ОСН по обеим реализациям при прочих равных",
+      "expected_provenance": "Формула Excel D37; эталонный пересчёт не выполнен",
+      "current_environment": "TypeScript доступен; пересчёт Excel не доступен через проверенную автоматизацию",
+      "execution_status": "NOT_EXECUTED",
+      "actual_result": null,
+      "pass_claimed": false
+    },
+    {
+      "id": "CASE-05",
+      "name": "Три товара",
+      "inputs": "Ненулевые серии товаров 1, 2, 3 в Excel",
+      "expected_behavior": "Проверить сумму всех товарных выручек; TS не предоставляет независимые 2/3 товары",
+      "expected_provenance": "Excel E47:E51; TS одна серия",
+      "current_environment": "TypeScript доступен; пересчёт Excel не доступен через проверенную автоматизацию",
+      "execution_status": "NOT_EXECUTED",
+      "actual_result": null,
+      "pass_claimed": false
+    },
+    {
+      "id": "CASE-06",
+      "name": "Нулевая выручка",
+      "inputs": "startSales=0, baseline прочих входов",
+      "expected_behavior": "Доход нулевой; при однознаковых потоках XIRR не должен подменять отсутствие решения нулевым результатом",
+      "expected_provenance": "Математическое условие XIRR и фактический TS; поведение Excel не пересчитано",
+      "current_environment": "TypeScript доступен; пересчёт Excel не доступен через проверенную автоматизацию",
+      "execution_status": "EXECUTED_TYPESCRIPT_ONLY",
+      "actual_result": {
+        "irr": 0,
+        "payback": 0,
+        "revenue_total": 0,
+        "min_cash": -18482328.495343924,
+        "max_cash": -1057931.0344827587
+      },
+      "pass_claimed": false
+    },
+    {
+      "id": "CASE-07",
+      "name": "Инвестиции нулевые и ненулевые",
+      "inputs": "Счётчики CAPEX=0; отдельно значения baseline",
+      "expected_behavior": "Проверить нулевую закупку и сравнить с обычным CAPEX",
+      "expected_provenance": "TS-only нулевая и кэш baseline, без Excel пересчёта",
+      "current_environment": "TypeScript доступен; пересчёт Excel не доступен через проверенную автоматизацию",
+      "execution_status": "EXECUTED_TYPESCRIPT_ONLY",
+      "actual_result": {
+        "capex_total": 0,
+        "financing": 138613793.1034483
+      },
+      "pass_claimed": false
+    },
+    {
+      "id": "CASE-08",
+      "name": "Численность по месяцам",
+      "inputs": "Два разных ненулевых значения headcount одной роли в разных месяцах",
+      "expected_behavior": "ФОТ должен учитывать соответствующий помесячный график",
+      "expected_provenance": "Excel ФОТ!H8:BO8; текущий UI не даёт править ряд",
+      "current_environment": "TypeScript доступен; пересчёт Excel не доступен через проверенную автоматизацию",
+      "execution_status": "NOT_EXECUTED",
+      "actual_result": null,
+      "pass_claimed": false
+    },
+    {
+      "id": "CASE-09",
+      "name": "Старт не в январе",
+      "inputs": "startDate=2027-07-01, остальные default",
+      "expected_behavior": "Сверить календарные YTD и отдельно годовые представления",
+      "expected_provenance": "TS выполнен; группировка по 12 месяцам зафиксирована статически",
+      "current_environment": "TypeScript доступен; пересчёт Excel не доступен через проверенную автоматизацию",
+      "execution_status": "EXECUTED_TYPESCRIPT_ONLY",
+      "actual_result": {
+        "start": "2027-07-01T00:00:00.000Z",
+        "period12": "2028-06-01T00:00:00.000Z",
+        "period13": "2028-07-01T00:00:00.000Z",
+        "annual_labels": [
+          2027,
+          2028,
+          2029,
+          2030,
+          2031
+        ]
+      },
+      "pass_claimed": false
+    },
+    {
+      "id": "CASE-10",
+      "name": "Периодические затраты",
+      "inputs": "Ненулевые прочие расходы с интервалами 3, 4, 12 месяцев",
+      "expected_behavior": "Сверить даты начислений и суммы по формулам Excel E18/E26/E28",
+      "expected_provenance": "Excel формулы F-00.4, пересчёт не проведён",
+      "current_environment": "TypeScript доступен; пересчёт Excel не доступен через проверенную автоматизацию",
+      "execution_status": "NOT_EXECUTED",
+      "actual_result": null,
+      "pass_claimed": false
+    },
+    {
+      "id": "CASE-11",
+      "name": "Динамическое финансирование",
+      "inputs": "Первый положительный период 1, средний, отсутствует; проверить нулевые/ошибочные значения",
+      "expected_behavior": "Сверить D14 MATCH/INDEX и обработку знаков/ошибок",
+      "expected_provenance": "Excel D14 и LIM-XLSX-003",
+      "current_environment": "TypeScript доступен; пересчёт Excel не доступен через проверенную автоматизацию",
+      "execution_status": "NOT_EXECUTED",
+      "actual_result": null,
+      "pass_claimed": false
+    },
+    {
+      "id": "CASE-12",
+      "name": "Накопительные потоки",
+      "inputs": "Знаки потоков меняются; зафиксировать входы по месяцам",
+      "expected_behavior": "Проверить сумму до каждого месяца и обе накопительные серии",
+      "expected_provenance": "Excel D45:BK45 и D47:BK47",
+      "current_environment": "TypeScript доступен; пересчёт Excel не доступен через проверенную автоматизацию",
+      "execution_status": "NOT_EXECUTED",
+      "actual_result": null,
+      "pass_claimed": false
+    },
+    {
+      "id": "CASE-13",
+      "name": "Вычисляемый XIRR",
+      "inputs": "Базовые потоки defaultInputs",
+      "expected_behavior": "Сравнить XIRR с кэшем, затем с пересчётом Excel",
+      "expected_provenance": "Сохранённый кэш ОФР + ОДДС!D54; фактический Excel не выполнен",
+      "current_environment": "TypeScript доступен; пересчёт Excel не доступен через проверенную автоматизацию",
+      "execution_status": "EXECUTED_TYPESCRIPT_CACHE_ONLY",
+      "actual_result": {
+        "reference": "0.7587994585",
+        "typescript": 0.758799458526993
+      },
+      "pass_claimed": false
+    },
+    {
+      "id": "CASE-14",
+      "name": "Нет допустимого XIRR",
+      "inputs": "startSales=0, остальные default",
+      "expected_behavior": "Вернуть явно определённое отсутствие решения; текущий TS возвращает 0",
+      "expected_provenance": "Функция xirr iftpModel.ts:83, математическое условие знаков",
+      "current_environment": "TypeScript доступен; пересчёт Excel не доступен через проверенную автоматизацию",
+      "execution_status": "EXECUTED_TYPESCRIPT_ONLY",
+      "actual_result": {
+        "irr": 0,
+        "payback": 0,
+        "revenue_total": 0,
+        "min_cash": -18482328.495343924,
+        "max_cash": -1057931.0344827587
+      },
+      "pass_claimed": false
+    },
+    {
+      "id": "CASE-15",
+      "name": "Пустые и ошибки",
+      "inputs": "Пустые поля, нет корня, нулевой знаменатель, Excel-ошибки",
+      "expected_behavior": "Сохранить различие пустого, нуля и ошибок; сверить Excel",
+      "expected_provenance": "Excel семантика и код NumberField/XIRR; эталон не пересчитан",
+      "current_environment": "TypeScript доступен; пересчёт Excel не доступен через проверенную автоматизацию",
+      "execution_status": "NOT_EXECUTED",
+      "actual_result": null,
+      "pass_claimed": false
+    },
+    {
+      "id": "CASE-16",
+      "name": "Три array формулы",
+      "inputs": "D14 динамическая граница, D53 NPV, D55 MATCH с пограничными случаями",
+      "expected_behavior": "Проверить динамический диапазон, пустые потоки и отсутствие окупаемости",
+      "expected_provenance": "Формулы F-00.4, LIM-XLSX-003",
+      "current_environment": "TypeScript доступен; пересчёт Excel не доступен через проверенную автоматизацию",
+      "execution_status": "NOT_EXECUTED",
+      "actual_result": null,
+      "pass_claimed": false
+    }
+  ],
+  "executed_type_script_scenarios": 6,
+  "reference_recalculation_scenarios": 0,
+  "note": "Выполнение TS не является успешным тестом соответствия Excel."
+}

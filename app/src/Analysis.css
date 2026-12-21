@@ -1,0 +1,96 @@
+.conversation,
+.brief {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.conversation textarea {
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  margin: 16px 0 8px;
+}
+.conversation details,
+.brief details {
+  margin: 14px 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-default);
+}
+.conversation summary,
+.brief summary {
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.conversation summary {
+  color: #ffbd92;
+}
+.conversation table {
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+}
+.conversation td,
+.conversation th {
+  padding: 8px;
+  border: 1px solid var(--border-default);
+}
+.conversation blockquote {
+  margin: 8px 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent-amber);
+}
+.brief summary {
+  font-size: clamp(18px, 2vw, 23px);
+}
+.brief summary span {
+  color: var(--accent-amber);
+  font-size: 14px;
+  margin-right: 10px;
+}
+.brief details > p,
+.conversation p {
+  max-width: 78ch;
+  margin: 12px 0;
+}
+.brief a,
+.brief label {
+  display: block;
+  margin: 16px 0;
+}
+.brief-cards,
+.report-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.brief-cards p,
+.report-numbers > div {
+  padding: 16px;
+  background: var(--bg-raised);
+  border-radius: 10px;
+  margin: 0;
+}
+.report-numbers > div {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.report-numbers strong {
+  display: block;
+  font-size: 19px;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.brief .portal-table-scroll {
+  overflow: auto;
+  max-width: 100%;
+}
+.brief td {
+  white-space: normal;
+  min-width: 132px;
+}
+
+.brief .quality-warning { color: var(--accent-amber); }
+.brief details details > summary { font-size: 15px; line-height: 1.55; }
+.brief .report-numbers strong { font-variant-numeric: tabular-nums; }

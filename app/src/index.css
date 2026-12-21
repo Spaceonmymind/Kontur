@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #101113;
+  --bg-panel: #181a1d;
+  --bg-raised: #22252a;
+  --bg-chrome: #141518;
+  --input-bg: #111215;
+  --border-default: #30343b;
+  --border-control: #626975;
+  --slate-500: #68717e;
+  --text-primary: #f3f2ef;
+  --text-secondary: #b7bcc5;
+  --accent-amber: #ff9a54;
+  --accent-orange: #ffb47c;
+  --accent-surface: #35251d;
+  --positive: #83dcb6;
+  --negative: #ffada6;
+  --info: #a7c7ff;
+  --button-primary-bg: var(--accent-amber);
+  --button-primary-text: #211408;
+  --input-focus: var(--accent-amber);
+  --nav-active: var(--accent-amber);
+  --radius: 8px;
+  --radius-panel: 14px;
+  --control-size: 42px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  color-scheme: dark;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg-canvas); }
+body { margin: 0; min-width: 320px; min-height: 100dvh; background: var(--bg-canvas); color: var(--text-primary); font-size: 14px; line-height: 1.5; }
+button, input, select, textarea { font: inherit; }
+button, select { cursor: pointer; }
+button { color: inherit; }
+button:disabled, select:disabled { cursor: not-allowed; }
+a, button, input, select { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--accent-amber); outline-offset: 2px; }
+::selection { background: var(--accent-amber); color: var(--bg-canvas); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-canvas); }
+::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 2px; }
+code, .number-cell, .kpi-card strong, .mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 23px; line-height: 1.25; font-weight: 500; letter-spacing: -0.02em; }
+h2 { font-size: 17px; line-height: 1.35; font-weight: 500; }
+h3 { font-size: 14px; font-weight: 500; }
+
+.origin-summary { margin: 1rem 0; line-height: 1.55; }
+.origin-summary p { margin: .25rem 0; }
+.origin-summary small, .field .input-origin { color: #b6c1ce; }
+.origin-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
+.origin-filters .button { min-height: 44px; }
+.origin-filters .button[aria-pressed=true] { border-color: #ff9046; color: #ffb17a; background: #39271e; }
+.field .input-origin[data-source=mine] { color: #78dbb3; }
+.field .input-origin[data-source=ai], .field .input-origin[data-source=test] { color: #ffb17a; }

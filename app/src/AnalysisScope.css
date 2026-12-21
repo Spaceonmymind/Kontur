@@ -1,0 +1,15 @@
+.scope-picker { min-width:0; margin:4px 0; padding:16px; border:1px solid var(--border-default); border-radius:12px; display:grid; gap:12px; }
+.scope-picker legend { padding:0 6px; font-size:16px; font-weight:600; }
+.scope-picker p,.scope-summary p,.scope-picker small,.scope-expand small {color:var(--text-secondary); font-size:13px; margin:0; line-height:1.55}
+.scope-picker small {display:block}
+.scope-picker strong {color:var(--accent-amber)}
+.scope-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:8px 14px}
+.portal-shell .scope-check { display:flex; align-items:flex-start; gap:9px; font-size:14px; cursor:pointer; padding:4px 0; line-height:1.45 }
+.portal-shell .scope-check input[type=checkbox] { width:17px; height:17px; min-height:0; flex-shrink:0; margin:2px 0; accent-color:var(--accent-amber) }
+.scope-expand,.scope-summary {display:grid;gap:10px; min-width:0}
+.scope-table {overflow:auto;max-height:300px; margin:12px 0}
+.scope-table table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.scope-table th,.scope-table td {text-align:right;padding:9px 12px;border-bottom:1px solid var(--border-default);white-space:nowrap}
+.scope-table th {position:sticky;top:0;background:var(--bg-panel);font-size:13px;color:var(--text-secondary)}
+.scope-table :is(th,td):first-child {text-align:left}
+.scope-chart {height:205px;margin:12px 0}

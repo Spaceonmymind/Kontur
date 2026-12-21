@@ -1,0 +1,36 @@
+services:
+  worker:
+    environment:
+      KONTUR_LIVE_AI_POLZA_PROXY: http://polza-egress-internal:8080
+    networks: !override [internal, polza-transit]
+  polza-egress:
+    image: python:3.12.10-slim
+    user: "10001:10001"
+    command: ["python", "-B", "/relay.py"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 32
+    mem_limit: 64m
+    volumes:
+      - ./scripts/demo/polza_egress.py:/relay.py:ro
+    networks:
+      polza-transit:
+        aliases: [polza-egress-internal]
+      polza-egress:
+        gw_priority: 1
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('polza-egress-internal',8080),2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+networks:
+  polza-transit:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${DEMO_POLZA_TRANSIT_SUBNET:?}
+  polza-egress:
+    ipam:
+      config:
+        - subnet: ${DEMO_POLZA_SUBNET:?}
