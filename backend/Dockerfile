@@ -10,7 +10,10 @@ COPY --chown=app:app backend/alembic.ini ./alembic.ini
 COPY --chown=app:app financial_engine/*.py ./financial_engine/
 COPY --chown=app:app docs/architecture/AGENT_REGISTRY.json ./agent_registry.json
 COPY --chown=app:app docs/model/MODEL_MANIFEST.json docs/model/PARAMETER_REGISTRY.json docs/model/INPUT_POLICY.json docs/model/FORMULA_CATALOG.json docs/model/METRIC_REGISTRY.json financial_engine/contract_hashes.json ./agent_contract/
+COPY resources/iftp-runtime.json /opt/kontur/iftp-runtime.json
+RUN chmod 0555 /opt/kontur && chmod 0444 /opt/kontur/iftp-runtime.json
 USER 10001:10001
+RUN echo "9df913307b45d47b39e6a2661584107479028509fda9cb1b18494618ea7428f1  /opt/kontur/iftp-runtime.json" | sha256sum -c -
 EXPOSE 8000
 CMD ["uvicorn", "kontur.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
 

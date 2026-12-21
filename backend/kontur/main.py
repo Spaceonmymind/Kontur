@@ -80,7 +80,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.redis.close()
         app.state.engine.dispose()
 
-    app = FastAPI(title="KONTUR", version="1.0.1", lifespan=lifespan)
+    app = FastAPI(title="KONTUR", version="1.0.2", lifespan=lifespan)
     app.state.settings = settings
     from .auth import router as auth_router
     app.include_router(auth_router)

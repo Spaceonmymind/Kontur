@@ -27,6 +27,9 @@ docs/audit/F-00.4_FORMULA_REGISTRY.jsonl
 
 # Confidential recalculated reference materials.
 private_reference/
+iftp-runtime.json
+iftp-runtime.json.*
+!/resources/iftp-runtime.json
 
 # Address-level comparison contains confidential financial test data.
 docs/audit/F-06.2_PARITY_RESULTS.json

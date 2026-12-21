@@ -1,11 +1,6 @@
 name: kontur
 x-files: &files
   - file_storage:/data
-  - type: bind
-    source: ${IFTP_RULES_FILE:?Set IFTP_RULES_FILE to the absolute path of iftp-runtime.json}
-    target: /opt/kontur/iftp-runtime.json
-    read_only: true
-    bind: {create_host_path: false}
 x-backend-environment: &backend-environment
   KONTUR_ENVIRONMENT: production
   KONTUR_RESEARCH_BUNDLE: /opt/kontur/iftp-runtime.json

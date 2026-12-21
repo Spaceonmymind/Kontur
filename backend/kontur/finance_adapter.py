@@ -55,7 +55,7 @@ def check_runtime(settings, *, worker=False):
             raise ValueError()
         clean_inputs.layout(data)
     except (OSError, ValueError) as error:
-        raise RuntimeError("Missing or invalid IFTP rules. Check IFTP_RULES_FILE and SHA-256") from error
+        raise RuntimeError("Missing or invalid IFTP rules. Check the bundled iftp-runtime.json and SHA-256") from error
 
 
 @lru_cache(maxsize=1)
