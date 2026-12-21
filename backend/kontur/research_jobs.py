@@ -111,9 +111,9 @@ def collect(settings, spec, lookup):
     sources = []
     seen = {}
     urls = set()
-    demo_https = settings.research_enabled and settings.prototype_web_research
-    fetcher = Fetcher(public_dns=True) if demo_https else Fetcher()
-    plan = demo_https and spec.get("category") == "business_plan"
+    restricted = getattr(settings, "environment", None) == "production" or (settings.research_enabled and settings.prototype_web_research)
+    fetcher = Fetcher(public_dns=True) if restricted else Fetcher()
+    plan = restricted and spec.get("category") == "business_plan"
     discovered = []
     if plan:
         if getattr(settings, "web_research_search_url", ""):
@@ -137,7 +137,7 @@ def collect(settings, spec, lookup):
             target = urlsplit(url)
             if target.hostname not in settings.web_research_hosts:
                 raise FetchError("HOST_NOT_ALLOWED")
-            if demo_https and target.scheme != "https":
+            if restricted and target.scheme != "https":
                 raise FetchError("HTTPS_REQUIRED")
             cached = lookup(url) if spec.get("cache") else None
             if cached:

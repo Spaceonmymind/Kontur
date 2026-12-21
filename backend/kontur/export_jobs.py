@@ -83,9 +83,12 @@ def process(eid):
         with engine.begin() as conn:
             row = conn.execute(text("""UPDATE export_jobs SET state='RUNNING',
                 due=clock_timestamp()+interval '65 seconds'
-                WHERE id=:id AND state='WAITING' AND owner_id=:owner
+                WHERE id=:id AND state='WAITING'
+                AND (CAST(:owner AS uuid) IS NULL OR owner_id=:owner)
+                AND EXISTS (SELECT 1 FROM projects p WHERE p.id=export_jobs.project_id
+                            AND p.owner_id=export_jobs.owner_id)
                 RETURNING snapshot,digest,format,template,created_at"""),
-                dict(id=eid, owner=UUID(settings.research_owner))).mappings().one_or_none()
+                dict(id=eid, owner=None if settings.environment=="production" else UUID(settings.research_owner))).mappings().one_or_none()
         if row is None:
             return
         try:

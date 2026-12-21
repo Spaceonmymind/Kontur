@@ -9,7 +9,7 @@ import pytest
 from sqlalchemy import URL, create_engine, text
 
 from kontur.ai_gateway import Gateway, Polza
-from kontur.ai_manual import MODEL, PROMPT, run
+from ai_manual import MODEL, PROMPT, run
 
 
 @pytest.mark.integration

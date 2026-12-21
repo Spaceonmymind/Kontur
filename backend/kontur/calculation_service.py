@@ -23,7 +23,7 @@ QUEUE = "kontur-research"
 
 
 def enabled(s):
-    return (
+    return s.environment == "production" or (
         s.environment == "test"
         and s.research_enabled
         and bool(s.research_owner)
@@ -45,9 +45,12 @@ def start(conn, settings, owner, pid, vid, sid, key, case, assumptions=None, pro
           draft_revision=None):
     if draft_revision is not None and (case not in {CASE, PROTOTYPE} or assumptions is not None or provenance is not None):
         raise ValueError("Invalid saved draft calculation")
-    if not enabled(settings) or str(owner) != settings.research_owner:
+    if settings.environment == "production":
+        if case != agent_inputs.CASE or not provenance or provenance.get("test_fixture") is not False:
+            raise HTTPException(403)
+    elif not enabled(settings) or str(owner) != settings.research_owner:
         raise HTTPException(403)
-    if case in {CASE, clean_inputs.CASE, agent_inputs.CASE} and not settings.research_experiments_enabled:
+    if settings.environment != "production" and case in {CASE, clean_inputs.CASE, agent_inputs.CASE} and not settings.research_experiments_enabled:
         raise HTTPException(403)
     if case == PROTOTYPE and not settings.prototype_finance_enabled:
         raise HTTPException(403)
@@ -159,9 +162,9 @@ def dispatch(engine, redis, settings):
     with engine.begin() as conn:
         rows = conn.execute(
             text("""SELECT j.id,j.attempt FROM calculation_jobs j JOIN projects p ON j.project_id=p.id
-            WHERE state IN ('WAITING','RUNNING') AND due<=now() AND p.owner_id=:owner
+            WHERE state IN ('WAITING','RUNNING') AND due<=now() AND (CAST(:owner AS uuid) IS NULL OR p.owner_id=:owner)
             ORDER BY due LIMIT 10 FOR UPDATE OF j SKIP LOCKED"""),
-            dict(owner=settings.research_owner),
+            dict(owner=None if settings.environment == 'production' else settings.research_owner),
         ).all()
         pending = []
         for jid, attempt in rows:
@@ -213,13 +216,13 @@ def execute(jid, n):
     if not enabled(s):
         return
     engine = create_engine(s.database_url.get_secret_value(), hide_parameters=True)
-    params = dict(id=jid, n=n, owner=s.research_owner)
+    params = dict(id=jid, n=n, owner=None if s.environment == 'production' else s.research_owner)
     try:
         with engine.begin() as conn:
             snap = conn.execute(
                 text("""UPDATE calculation_jobs j SET state='RUNNING',due=now()+interval '90 seconds'
                 FROM calculation_inputs i,projects p WHERE j.id=:id AND j.attempt=:n AND j.state='WAITING'
-                AND i.job_id=j.id AND p.id=j.project_id AND p.owner_id=:owner RETURNING i.snapshot,i.digest"""),
+                AND i.job_id=j.id AND p.id=j.project_id AND (CAST(:owner AS uuid) IS NULL OR p.owner_id=:owner) RETURNING i.snapshot,i.digest"""),
                 params,
             ).first()
         if not snap:

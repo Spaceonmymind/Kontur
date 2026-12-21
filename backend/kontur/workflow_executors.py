@@ -198,11 +198,6 @@ def project_prototype_units(env):
             if f["key"] in commercial}
 
 
-def pilot_accounting(env):
-    from .pilot_policy import accounting_only
-    return accounting_only(env.settings, env.row.get("owner_id"), env.row.get("name"))
-
-
 def workflow_capacity(conn, env, workflow, bound):
     inflight = conn.execute(
         text("""SELECT coalesce(sum(reserved),0),count(*) FROM ai_calls
@@ -210,7 +205,7 @@ def workflow_capacity(conn, env, workflow, bound):
         dict(run=workflow),
     ).one()
     if inflight[1] >= env.definition.max_ai_calls or (
-        inflight[0] + bound > env.definition.budget_rub and not pilot_accounting(env)
+        inflight[0] + bound > env.definition.budget_rub
     ):
         raise Blocked("WORKFLOW_BUDGET")
 
@@ -633,7 +628,7 @@ def financial_review(env, cfg):
                 key=str(env.token), model=route.model, system=prompt.system, message=message,
                 max_tokens=policy.output_tokens, response_schema=prompt.response,
             ))
-            if bound > cfg.max_reserve_rub and not pilot_accounting(env):
+            if bound > cfg.max_reserve_rub:
                 raise Blocked("REVIEW_ROLE_BUDGET")
             if previous is None:
                 workflow_capacity(conn, env, workflow, bound)
@@ -820,14 +815,14 @@ def prototype_scenario_batch(env, cfg):
     from .project_analysis import NAME, stored
 
     owner = env.row["owner_id"]
-    if env.row["name"] != NAME or str(owner) != env.settings.research_owner:
+    if env.row["name"] != NAME or (env.settings.environment != "production" and str(owner) != env.settings.research_owner):
         raise Blocked("PROTOTYPE_SCENARIOS_NOT_AUTHORIZED")
     with env.engine.begin() as conn:
         snapshot = stored(conn, env.row["id"])["snapshot"]
         if snapshot.get("iftp2"):
             from .agent_replay import batch as replay_batch
             return replay_batch(env)
-        if not snapshot.get("calculate_prototype"):
+        if env.settings.environment == "production" or not snapshot.get("calculate_prototype"):
             raise Blocked("PROTOTYPE_SCENARIOS_NOT_AUTHORIZED")
         source = snapshot.get("source_scenario")
         revision = next((item["revision"] for item in snapshot["drafts"]

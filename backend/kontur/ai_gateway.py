@@ -482,11 +482,12 @@ class Gateway:
                 reserve > Decimal("2.41") or spent + Decimal("9.51577186560") + reserve > 100
             ):
                 raise ValueError("Manual trial budget exhausted")
-            from .pilot_policy import accounting_only
-            record_only = (pilot and not self.manual_trial and accounting_only(self.pilot_settings, call.user)
-                           and conn.execute(text("SELECT current_database()")).scalar_one() == "kontur_test_f064")
-            if pilot and not record_only and spent + Decimal("14.33594758776") + reserve > self.pilot_budget:
-                raise ValueError("Pilot budget exhausted")
+            # Reservations and settlement share the instance ledger and transaction lock.
+            deployed = pilot and getattr(self.pilot_settings, "environment", None) == "production"
+            if pilot:
+                historical = Decimal(0) if deployed else Decimal("14.33594758776")
+                if spent + historical + reserve > self.pilot_budget:
+                    raise ValueError("Pilot budget exhausted")
             limit = 10
             if self.synthetic_two_cycles:
                 database = conn.execute(text("SELECT current_database()")).scalar_one()
@@ -499,7 +500,7 @@ class Gateway:
                 limit = 12
             if not pilot and (count >= limit or (not self.manual_trial and spent + reserve > 50)):
                 raise ValueError("budget exhausted")
-            if not record_only:
+            if not deployed:
                 for column, identity, cap in (
                     ("project_key", call.project, 50),
                     ("user_key", call.user, 50),
@@ -513,7 +514,7 @@ class Gateway:
                     ).scalar_one()
                     if committed + reserve > cap:
                         raise ValueError("scope budget exhausted")
-            # Explicitly configured spending limits apply even in accounting-only mode.
+            # Administrator-defined scope and period constraints also apply.
             policies = conn.execute(
                 text("""SELECT DISTINCT ON (name) body FROM ai_configuration
                 WHERE kind='budget' ORDER BY name,version DESC""")

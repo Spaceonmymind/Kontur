@@ -1,4 +1,4 @@
-"""Owner-only, isolated replay of saved author responses in the project-analysis DAG."""
+"""Versioned project-analysis DAG, saved author reuse and validated scenario inputs."""
 
 from uuid import UUID, uuid4, uuid5
 import time
@@ -19,7 +19,7 @@ PROMPT = "iftp2_saved_response"
 
 def allowed(settings, owner):
     return (
-        enabled(settings)
+        settings.environment == "test" and enabled(settings)
         and settings.research_experiments_enabled
         and not settings.live_ai_polza_key
         and str(owner) == settings.research_owner

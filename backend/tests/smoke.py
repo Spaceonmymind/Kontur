@@ -6,8 +6,8 @@ from redis import Redis
 from rq import Queue, Retry
 from rq.serializers import JSONSerializer
 
-from .config import load_settings
-from .tasks import smoke_task
+from kontur.config import load_settings
+from tasks import smoke_task
 
 
 def main() -> None:

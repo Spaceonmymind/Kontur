@@ -14,6 +14,12 @@ USER 10001:10001
 EXPOSE 8000
 CMD ["uvicorn", "kontur.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
 
-# Existing local test runners expect the final stage to contain pytest fixtures.
-FROM runtime AS local
+FROM runtime AS test
+USER root
+COPY backend/requirements-test.lock ./
+RUN pip install --no-cache-dir -r requirements-test.lock
+USER 10001:10001
 COPY --chown=app:app backend/tests ./tests
+ENV PYTHONPATH=/srv/kontur:/srv/kontur/tests
+
+FROM runtime AS production

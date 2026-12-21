@@ -68,7 +68,7 @@ def reconcile(call_id):
              and w.name in ('project_analysis','project_dialogue')"""),
                 dict(call=call_id),
             ).first()
-        if not call or str(call.owner_id) != settings.research_owner:
+        if not call or (settings.environment != "production" and str(call.owner_id) != settings.research_owner):
             return
         import httpx
 

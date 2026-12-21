@@ -56,7 +56,7 @@ class Period(StrictModel):
     scope: Literal["system", "project", "user", "workflow", "call"]
     target: str = Field(min_length=1, max_length=100)
     seconds: int = Field(ge=60, le=31536000)
-    rub: Decimal = Field(gt=0, le=50)
+    rub: Decimal = Field(gt=0, allow_inf_nan=False, max_digits=24)
 
 
 class Configuration(StrictModel):
@@ -225,6 +225,10 @@ def logical_roles(request: Request, actor=Depends(admin)) -> list[LogicalRole]:
 
 @router.post("/budget")
 def configure_budget(policy: Period, request: Request, actor=Depends(admin)):
+    settings = request.app.state.settings
+    cap = settings.live_ai_pilot_budget_rub if settings.environment == "production" else Decimal(50)
+    if policy.rub > cap:
+        raise HTTPException(422, "Period limit exceeds instance budget")
     if policy.scope in ("system", "call") and policy.target != "all":
         raise HTTPException(422)
     return {"version": append(request, actor, "budget", f"{policy.scope}/{policy.target}", policy.model_dump_json())}

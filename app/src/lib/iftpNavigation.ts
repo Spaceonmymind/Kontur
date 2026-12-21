@@ -1,4 +1,4 @@
-import type { ScreenKey } from '../screens/IftpScreens'
+export type ScreenKey = 'overview' | 'plan' | 'team' | 'commercial' | 'funding' | 'statements' | 'research'
 
 export const navItems: { id: ScreenKey; label: string; code: string }[] = [
   { id: 'overview', label: 'Обзор', code: 'D-01' },

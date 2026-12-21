@@ -35,7 +35,7 @@ class Incomplete(ValueError):
 def layout(data):
     # The bundle's digest is verified before use. Retain only the non-economic
     # index/label and empty reference ranges (including the sheet's lookbacks).
-    keys = set(data["cases"]["baseline"]["parameters"])
+    keys = set(data["addresses"] if "addresses" in data else data["cases"]["baseline"]["parameters"])
     fixed = {PLAN + "D10": 1, SALES + "B43": "Кол-во продаж товара 1"}
     for k in keys:
         if k in {FUND + "C17", FUND + "C19", FUND + "N35"} or (

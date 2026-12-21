@@ -1,17 +1,33 @@
-name: kontur_f04
+name: kontur
+x-files: &files
+  - file_storage:/data
+  - type: bind
+    source: ${IFTP_RULES_FILE:?Set IFTP_RULES_FILE to the absolute path of iftp-runtime.json}
+    target: /opt/kontur/iftp-runtime.json
+    read_only: true
+    bind: {create_host_path: false}
 x-backend-environment: &backend-environment
-  KONTUR_ENVIRONMENT: development
-  KONTUR_WEB_RESEARCH_ENABLED: ${KONTUR_WEB_RESEARCH_ENABLED:-false}
-  KONTUR_WEB_RESEARCH_HOSTS: ${KONTUR_WEB_RESEARCH_HOSTS:-[]}
+  KONTUR_ENVIRONMENT: production
+  KONTUR_RESEARCH_BUNDLE: /opt/kontur/iftp-runtime.json
+  KONTUR_PILOT_MODEL: openai/gpt-6.1-sol
+  KONTUR_LIVE_AI_PILOT_BUDGET_RUB: ${KONTUR_AI_BUDGET_RUB:?Set a positive instance budget}
+  KONTUR_WORKFLOW_PROVIDER_SLOTS: ${KONTUR_WORKFLOW_PROVIDER_SLOTS:-2}
+  KONTUR_ALLOWED_HOSTS: '${KONTUR_ALLOWED_HOSTS:-["localhost","127.0.0.1","backend"]}'
+  KONTUR_CORS_ORIGINS: '${KONTUR_CORS_ORIGINS:-["http://127.0.0.1:13000"]}'
+  KONTUR_WEB_RESEARCH_ENABLED: "true"
+  KONTUR_WEB_RESEARCH_HOSTS: '${KONTUR_WEB_RESEARCH_HOSTS:-["dadata.ru","checko.ru","api-fns.ru","getcourse.ru","www.insales.ru","www.amocrm.ru","www.directum.ru","kontur.ru","yandex.cloud","potok.io","huntflow.ru","vds.selectel.ru","career.habr.com","botpress.com","www.voiceflow.com","www.ankr.com","getblock.io","nownodes.io","htmlacademy.ru","stepik.org","otus.ru","www.keysystems.ru","budget.gov.ru","zakupki.gov.ru"]}'
+  KONTUR_WEB_RESEARCH_INDEX: '{"https://dadata.ru/pricing/":"корпоративные API","https://checko.ru/integration/api":"корпоративные API","https://api-fns.ru/api_help":"корпоративные API","https://getcourse.ru/prices":"LMS курсы","https://www.insales.ru/pricing":"eCommerce","https://www.amocrm.ru/buy/":"CRM","https://potok.io/tariffs_potok/":"HR HRM ATS","https://huntflow.ru/price":"HR ATS","https://www.directum.ru/price":"ЭДО","https://kontur.ru/diadoc/price":"ЭДО","https://vds.selectel.ru/ru/pricing.html":"инфраструктура","https://career.habr.com/salaries":"зарплаты","https://botpress.com/pricing":"ии-агенты","https://www.voiceflow.com/pricing":"ии-агенты","https://www.ankr.com/rpc/pricing/":"блокчейн","https://getblock.io/pricing/":"блокчейн","https://nownodes.io/pricing":"блокчейн","https://htmlacademy.ru/intensive/htmlcss":"онлайн-школы","https://stepik.org/catalog":"онлайн-школы","https://otus.ru/":"онлайн-школы","https://www.keysystems.ru/products/":"закупки","https://budget.gov.ru/":"закупки","https://zakupki.gov.ru/epz/main/public/home.html":"закупки"}'
+  KONTUR_WEB_RESEARCH_SEARCH_URL: ${KONTUR_WEB_RESEARCH_SEARCH_URL:-}
   KONTUR_DOCUMENT_PROCESSING: "true"
-  KONTUR_DATABASE_URL: postgresql+psycopg://kontur_app:${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD}@postgres:5432/kontur
-  KONTUR_REDIS_URL: redis://redis:6379/0
+  KONTUR_DATABASE_URL: ${KONTUR_DATABASE_URL:-postgresql+psycopg://kontur_app:${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD}@postgres:5432/kontur}
+  KONTUR_REDIS_URL: ${KONTUR_REDIS_URL:-redis://redis:6379/0}
   KONTUR_STORAGE_ROOT: /data
   KONTUR_LOG_LEVEL: ${KONTUR_LOG_LEVEL:-INFO}
-  KONTUR_ALLOW_REGISTRATION: ${KONTUR_ALLOW_REGISTRATION:-true}
+  KONTUR_ALLOW_REGISTRATION: ${KONTUR_ALLOW_REGISTRATION:-false}
   KONTUR_COOKIE_SECURE: ${KONTUR_COOKIE_SECURE:-false}
 services:
   postgres:
+    restart: unless-stopped
     image: postgres:16.8-alpine
     entrypoint: ["/bin/sh", "/opt/kontur/lock-pgdata.sh"]
     command: ["postgres"]
@@ -32,6 +48,7 @@ services:
       timeout: 3s
       retries: 20
   redis:
+    restart: unless-stopped
     image: redis:7.4.2-alpine
     command: ["redis-server", "--appendonly", "yes"]
     volumes: ["redis_data:/data"]
@@ -47,21 +64,21 @@ services:
       dockerfile: backend/Dockerfile
     environment:
       <<: *backend-environment
-      KONTUR_DATABASE_URL: postgresql+psycopg://kontur_migrator:${POSTGRES_MIGRATOR_PASSWORD:?Set POSTGRES_MIGRATOR_PASSWORD}@postgres:5432/kontur
+      KONTUR_DATABASE_URL: ${KONTUR_MIGRATOR_URL:-postgresql+psycopg://kontur_migrator:${POSTGRES_MIGRATOR_PASSWORD:?Set POSTGRES_MIGRATOR_PASSWORD}@postgres:5432/kontur}
     command: ["alembic", "upgrade", "head"]
     depends_on:
       postgres: {condition: service_healthy}
     networks: [internal]
     restart: "no"
   backend:
+    restart: unless-stopped
     build:
       context: .
       dockerfile: backend/Dockerfile
     environment:
       <<: *backend-environment
-      KONTUR_LIVE_AI_PILOT_BUDGET_RUB: ${KONTUR_LIVE_AI_PILOT_BUDGET_RUB:-}
     ports: ["127.0.0.1:18080:8000"]
-    volumes: ["file_storage:/data"]
+    volumes: *files
     depends_on:
       postgres: {condition: service_healthy}
       redis: {condition: service_healthy}
@@ -73,26 +90,26 @@ services:
       timeout: 10s
       retries: 12
   worker:
+    restart: unless-stopped
     build:
       context: .
       dockerfile: backend/Dockerfile
     environment:
       <<: *backend-environment
-      KONTUR_WORKFLOW_PROVIDER_SLOTS: ${KONTUR_WORKFLOW_PROVIDER_SLOTS:-2}
-      KONTUR_LIVE_AI_PILOT_BUDGET_RUB: ${KONTUR_LIVE_AI_PILOT_BUDGET_RUB:-}
-      KONTUR_LIVE_AI_POLZA_KEY: ${KONTUR_LIVE_AI_POLZA_KEY:-}
+      KONTUR_LIVE_AI_POLZA_KEY: ${KONTUR_LIVE_AI_POLZA_KEY:?Set worker Polza key}
     command: ["python", "-m", "kontur.worker"]
-    volumes: ["file_storage:/data"]
+    volumes: *files
     depends_on:
       backend: {condition: service_healthy}
-    networks: [internal]
+    networks: [internal, edge]
+    stop_grace_period: 15m
     healthcheck:
       test: ["CMD", "python", "-c", "import os; os.kill(1, 0)"]
       interval: 10s
       timeout: 3s
       retries: 3
   research-worker:
-    profiles: [web-research]
+    restart: unless-stopped
     build:
       context: .
       dockerfile: backend/Dockerfile
@@ -100,10 +117,11 @@ services:
     command: ["python", "-m", "kontur.research_worker"]
     depends_on:
       backend: {condition: service_healthy}
-    networks: [internal, research-egress]
+    networks: [internal, edge]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
   frontend:
+    restart: unless-stopped
     build:
       context: .
       dockerfile: infra/frontend/Dockerfile
@@ -118,7 +136,6 @@ services:
       retries: 12
 networks:
   edge: {}
-  research-egress: {}
   internal:
     internal: true
 volumes:

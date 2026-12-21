@@ -552,8 +552,8 @@ def _run(settings, snapshot, *, sensitivity=None):
 
     data, sha = bundle(settings.research_bundle)
     if (
-        settings.environment != "test"
-        or not settings.research_experiments_enabled
+        not (settings.environment == "production" or
+             (settings.environment == "test" and settings.research_experiments_enabled))
         or method not in (VERSION,*SEMANTIC_PROFILES) or snapshot["contract"] != method
         or snapshot["bundle"] != sha
         or snapshot["engine"] != ENGINE_VERSION

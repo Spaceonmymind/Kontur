@@ -74,7 +74,7 @@ def public_project(row):
 def workspace_enabled(request, actor):
     from .agent_replay import allowed
     s=request.app.state.settings
-    return s.prototype_finance_enabled or (s.replay_catalog is not None and allowed(s,actor["id"]))
+    return s.environment == "production" or s.prototype_finance_enabled or (s.replay_catalog is not None and allowed(s,actor["id"]))
 
 
 @router.post('', status_code=201)

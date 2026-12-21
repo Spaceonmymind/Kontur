@@ -91,12 +91,6 @@ build/
 /docs/audit/*
 !/docs/audit/F-00.7_REFERENCE_TEST_CASES.json
 !/docs/audit/F-00.7_COMPARISON_RESULTS.json
-/docs/demo/*
-!/docs/demo/BUSINESS_INPUT_APPROVAL.md
-!/docs/demo/OFFICE_AND_ACCESSIBILITY.md
-# Local-only scripts pointing to specific archived projects
-/backend/tests/universal_lab.py
-/app/tests/teampulse-browser.mjs
 *.pgdump
 *.sql
 *.sql.xz
@@ -108,3 +102,12 @@ build/
 *.kdbx
 *.session.json
 *.pfx
+# Local-only files still mounted by legacy containers, never part of a release.
+/scripts/demo/
+**/.vite/
+**/*.tsbuildinfo
+**/tmp/
+**/artifacts/
+**/test-output/
+*.pgdata
+*.sql.zst

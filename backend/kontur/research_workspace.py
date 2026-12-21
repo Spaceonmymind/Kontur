@@ -126,10 +126,6 @@ def view(conn, s, actor, p, v):
 
     pilot = (
         available(s, actor)
-        and conn.execute(
-            text("select created_at>=to_timestamp(:cut) from projects where id=:p"),
-            dict(p=p, cut=s.iftp_new_projects_from),
-        ).scalar()
         and (
             not row
             or (row["snap"].get("provider_path", False) and row["controlled"] == s.browser_mock_ai)
@@ -362,7 +358,7 @@ def view(conn, s, actor, p, v):
             if not row.get("controlled", True)
             else "unavailable"
         )
-        if s.live_ai_pilot_budget_rub is not None and str(actor) == s.research_owner
+        if pilot or (s.live_ai_pilot_budget_rub is not None and str(actor) == s.research_owner)
         else "unavailable",
         progress=progress,
         models=models,

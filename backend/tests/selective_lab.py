@@ -6,7 +6,8 @@ import sys
 import time
 from uuid import uuid4
 
-from universal_lab import TestClient, create_app, hash_password, load_settings, post, text
+from fastapi.testclient import TestClient
+from test_f064 import create_app, hash_password, load_settings, post, text
 
 API = "/api/v1/projects"
 OK = dict(accepted=True, approve_provider=True)
@@ -257,7 +258,7 @@ if __name__ == "__main__":
                 w.terminate()
                 w.wait(timeout=30)
             w = subprocess.Popen(
-                [sys.executable, "tests/universal_lab.py", "worker", mode],
+                [sys.executable, "tests/controlled_worker.py", "worker", mode],
                 env={k: v for k, v in os.environ.items() if k != "F064_HASHES"},
             )
 

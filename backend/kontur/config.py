@@ -4,8 +4,8 @@ from typing import Literal
 from urllib.parse import urlparse
 from uuid import UUID
 
-from pydantic import BaseModel, Field, SecretStr, field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import BaseModel, Field, SecretStr, field_validator, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict, SettingsError
 
 
 class DocumentLimits(BaseModel):
@@ -29,7 +29,7 @@ class DocumentLimits(BaseModel):
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="KONTUR_", extra="ignore")
-    environment: Literal["development", "test"] = "development"
+    environment: Literal["development", "test", "production"] = "development"
     database_url: SecretStr
     redis_url: SecretStr
     storage_root: Path
@@ -45,10 +45,8 @@ class Settings(BaseSettings):
     financial_agent_fixture: bool = False
     review_synthetic_two_cycles: bool = False
     browser_mock_ai: bool = False
-    budget_enforcement: Literal["enabled", "disabled"] = "enabled"
-    budget_compose_project: str = ""
-    budget_demo_port: int = 0
-    live_ai_pilot_budget_rub: Decimal | None = Field(None, gt=0, le=100)
+    budget_enforcement: Literal["enabled"] = "enabled"
+    live_ai_pilot_budget_rub: Decimal | None = Field(None, gt=0, allow_inf_nan=False)
     live_ai_release_run: UUID | None = None
     live_ai_polza_key: SecretStr | None = None
     live_ai_polza_proxy: str | None = None
@@ -78,6 +76,34 @@ class Settings(BaseSettings):
     job_timeout_seconds: int = Field(default=15, ge=1, le=60)
     job_max_retries: int = Field(default=1, ge=0, le=2)
     max_request_bytes: int = Field(default=1048576, ge=1024, le=10485760)
+
+    @model_validator(mode="after")
+    def deployment(self):
+        if self.environment != "production":
+            return self
+        if any((self.browser_mock_ai, self.replay_catalog, self.financial_agent_fixture,
+                self.reference_fixtures_enabled, self.review_synthetic_two_cycles, self.research_enabled,
+                self.research_experiments_enabled, self.prototype_finance_enabled, self.research_owner,
+                self.live_ai_release_run, self.replay_delay_ms, self.replay_interrupt_sales,
+                self.iftp_provider_enabled, self.prototype_web_research, self.research_document_processing)):
+            raise ValueError("test settings forbidden")
+        if not self.workflow_enabled or self.live_ai_pilot_budget_rub is None:
+            raise ValueError("workflow and budget required")
+        if self.live_ai_polza_key and (
+            self.live_ai_polza_key.get_secret_value().strip() != self.live_ai_polza_key.get_secret_value()
+            or not self.live_ai_polza_key.get_secret_value().isascii()
+            or not self.live_ai_polza_key.get_secret_value().isprintable()
+        ):
+            raise ValueError("invalid worker credential")
+        for entry in self.cors_origins:
+            origin = urlparse(entry)
+            if (not origin.hostname or origin.hostname not in self.allowed_hosts or origin.username
+                    or origin.password or origin.path or origin.query or origin.fragment
+                    or origin.scheme not in ("http", "https")
+                    or self.cookie_secure != (origin.scheme == "https")):
+                raise ValueError("inconsistent Origin, host or cookie policy")
+            _ = origin.port
+        return self
 
     def web_research_available(self):
         return self.web_research_enabled and (
@@ -136,5 +162,7 @@ def load_settings() -> Settings:
 
     try:
         return Settings()
-    except ValidationError:
-        raise RuntimeError("Invalid application configuration") from None
+    except (ValidationError, ValueError, SettingsError) as exc:
+        fields = sorted({str(e["loc"][0]) for e in exc.errors() if e["loc"]}) if isinstance(exc, ValidationError) else []
+        reason = ", ".join(fields) or "check budget, worker credential, test-only options, allowed hosts, origin and secure cookies"
+        raise RuntimeError(f"Invalid application configuration: {reason}") from None

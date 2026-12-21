@@ -140,9 +140,9 @@ def operations(request: Request, actor=Depends(admin)) -> Observation:
     services.append(Signal(service="RQ", status=worker_status, signal="worker heartbeats and queue registrations"))
     observed = {q.name: q.workers for q in queues}
     from .calculation_service import enabled
-    research_mode = enabled(state.settings)
+    research_mode = enabled(state.settings) and state.settings.environment == "test"
     for service, configured, queue in (
-        ("Financial Engine", research_mode, "kontur-research"),
+        ("Financial Engine", enabled(state.settings), "kontur-research"),
         ("Document Processing", state.settings.document_processing and not research_mode, "kontur-documents"),
         ("Web Research", state.settings.web_research_enabled and not research_mode, "kontur-web-research"),
         ("Workflow Orchestrator", state.settings.workflow_enabled, "kontur-workflow"),

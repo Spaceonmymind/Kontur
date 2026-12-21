@@ -12,7 +12,7 @@ def test_required_configuration(monkeypatch):
         Settings(_env_file=None)
 
 
-def test_production_is_rejected(settings):
+def test_production_without_a_budget_is_rejected(settings):
     with pytest.raises(ValidationError):
         Settings(environment='production', database_url=settings.database_url,
                  redis_url=settings.redis_url, storage_root=settings.storage_root)

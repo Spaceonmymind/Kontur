@@ -33,6 +33,8 @@ def problem(status: int, title: str, request_id: str, *, insufficient=False) -> 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or load_settings()
+    from .finance_adapter import check_runtime
+    check_runtime(settings)
     configure_logging(settings.log_level)
 
     @asynccontextmanager
@@ -78,7 +80,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.redis.close()
         app.state.engine.dispose()
 
-    app = FastAPI(title="KONTUR foundation", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="KONTUR", version="1.0.1", lifespan=lifespan)
     app.state.settings = settings
     from .auth import router as auth_router
     app.include_router(auth_router)
@@ -115,6 +117,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         host = request.headers.get("host", "").split(":", 1)[0].lower()
         if host not in settings.allowed_hosts:
             return problem(400, "Invalid host", request_id)
+        origin = request.headers.get("origin")
+        if settings.environment == "production" and origin and origin not in settings.cors_origins:
+            return problem(403, "Invalid origin", request_id)
         if request.headers.get("transfer-encoding"):
             return problem(411, "Content length required", request_id)
         size = request.headers.get("content-length")

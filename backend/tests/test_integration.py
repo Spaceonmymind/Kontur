@@ -53,19 +53,19 @@ def test_real_readiness(settings, integration_url):
 
 
 def test_real_worker_success(integration_url):
-    result = subprocess.run(['python', '-m', 'kontur.smoke'], check=True,
+    result = subprocess.run(['python', '-m', 'smoke'], check=True,
                             capture_output=True, text=True, timeout=40)
     assert 'FINISHED' in result.stdout and "'status': 'ok'" in result.stdout
 
 
 def test_real_worker_failure_and_bounded_retry(integration_url):
-    result = subprocess.run(['python', '-m', 'kontur.smoke', '--fail'], check=True,
+    result = subprocess.run(['python', '-m', 'smoke', '--fail'], check=True,
                             capture_output=True, text=True, timeout=40)
     assert 'FAILED' in result.stdout
 
 
 def test_real_worker_failure_without_retry(integration_url):
     env = dict(os.environ, KONTUR_JOB_MAX_RETRIES='0')
-    result = subprocess.run(['python', '-m', 'kontur.smoke', '--fail'], check=True,
+    result = subprocess.run(['python', '-m', 'smoke', '--fail'], check=True,
                             capture_output=True, text=True, timeout=40, env=env)
     assert 'FAILED' in result.stdout

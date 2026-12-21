@@ -83,7 +83,7 @@ PUBLIC = """id,version_id,format,template,state,created_at,finished_at,sha256,si
 
 
 def allowed(settings, actor):
-    return enabled(settings) and str(actor["id"]) == settings.research_owner
+    return enabled(settings) and (settings.environment == "production" or str(actor["id"]) == settings.research_owner)
 
 
 def context(project_id: UUID, request: Request, actor=Depends(current)):

@@ -55,6 +55,14 @@ def has_live_roles(conn, definition):
 
 
 def authorize(conn, settings, row, definition, *, starting=False):
+    if getattr(settings, "environment", None) == "production":
+        if row["name"] not in {"project_analysis", "project_dialogue"}:
+            raise ValueError("LIVE_ROUTE_REQUIRED")
+        approved = consent(conn, row["id"])
+        if not approved or approved.get("test_fixture") is not False or (
+            row["name"] == "project_analysis" and not approved.get("iftp_provider")
+        ):
+            raise ValueError("PROJECT_ANALYSIS_CONSENT_REQUIRED")
     if settings.live_ai_pilot_budget_rub is not None:
         if row["name"] in {"project_analysis","project_dialogue"} and not consent(conn, row["id"]):
             raise ValueError("PROJECT_ANALYSIS_CONSENT_REQUIRED")
@@ -92,6 +100,8 @@ def authorize(conn, settings, row, definition, *, starting=False):
 @contextmanager
 def execution(conn, env, policy, synthetic, **options):
     if policy.provider == "mock":
+        if getattr(env.settings, "environment", None) == "production":
+            raise ValueError("LIVE_ROUTE_REQUIRED")
         if consent(conn, env.row["id"]):
             raise ValueError("LIVE_ROUTE_REQUIRED")
         yield Execution(env.engine, synthetic, **options)
@@ -106,8 +116,7 @@ def execution(conn, env, policy, synthetic, **options):
         worker_fixture = env.settings.environment == "test" and env.settings.browser_mock_ai
         if fixture != worker_fixture or (fixture and key.get_secret_value() != "local-mock-transport"):
             raise ValueError("PROJECT_ANALYSIS_FIXTURE_MISMATCH")
-    from .pilot_policy import accounting_only
-    if accounting_only(env.settings, env.row.get("owner_id"), env.row["name"]):
+    if getattr(env.settings, "environment", None) == "production":
         options["pilot_settings"] = env.settings
     provider = Polza(key.get_secret_value(), proxy=env.settings.live_ai_polza_proxy)
     if (env.row["name"] in {"project_analysis", "project_dialogue"}

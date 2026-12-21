@@ -17,6 +17,8 @@ from .analysis_brief import system as system_for, wire, compact, change_points
 
 
 def available(s, owner):
+    if getattr(s, "environment", None) == "production":
+        return bool(owner and s.live_ai_pilot_budget_rub and s.workflow_enabled)
     return (
         getattr(s, "iftp_provider_enabled", False)
         and enabled(s)

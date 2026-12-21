@@ -120,7 +120,7 @@ def wait(c, path):
 @pytest.fixture(scope="module")
 def lab():
     if not os.getenv("F07_TEST"):
-        pytest.skip("requires f07_check.sh")
+        pytest.skip("requires isolated F07_TEST dependencies")
     s = load_settings()
     assert (
         s.environment == "test"

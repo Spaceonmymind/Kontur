@@ -1,4 +1,4 @@
-"""Adapter for offline, operator-controlled research inputs only."""
+"""Verify the IFTP contract before resolving any financial inputs."""
 
 import hashlib
 import json
@@ -41,10 +41,29 @@ def digest(obj):
     return hashlib.sha256(encode(obj).encode()).hexdigest()
 
 
+RUNTIME_SHA = "9df913307b45d47b39e6a2661584107479028509fda9cb1b18494618ea7428f1"
+
+
+def check_runtime(settings, *, worker=False):
+    if settings.environment != "production":
+        return
+    if worker and not settings.live_ai_polza_key:
+        raise RuntimeError("Missing KONTUR_LIVE_AI_POLZA_KEY on worker")
+    try:
+        data, digest = bundle(settings.research_bundle)
+        if digest != RUNTIME_SHA:
+            raise ValueError()
+        clean_inputs.layout(data)
+    except (OSError, ValueError) as error:
+        raise RuntimeError("Missing or invalid IFTP rules. Check IFTP_RULES_FILE and SHA-256") from error
+
+
 @lru_cache(maxsize=1)
 def bundle(path):
     raw = path.read_bytes()
-    # Check the offline fixture before parsing. It contains no formula results.
+    if hashlib.sha256(raw).hexdigest() == RUNTIME_SHA:
+        return json.loads(raw), RUNTIME_SHA
+    # The complete test fixture is accepted only in the offline verification suite.
     if (
         hashlib.sha256(raw).hexdigest()
         != "064cf4efb26455895db55b02451c19041d07b6b64df77cdc70242b52b105e33c"

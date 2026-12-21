@@ -37,7 +37,7 @@ def test_docucore_disconnect(monkeypatch):
 
 
 def check_relay(monkeypatch, disconnect):
-    from scripts.demo import polza_egress
+    import polza_egress
 
     assert workflow_live.ANALYSIS_READ_SECONDS < polza_egress.IDLE_SECONDS
     seen = []

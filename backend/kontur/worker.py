@@ -22,6 +22,8 @@ class SafeWorker(Worker):
 
 def main() -> None:
     settings = load_settings()
+    from .finance_adapter import check_runtime
+    check_runtime(settings, worker=True)
     configure_logging(settings.log_level)
     logging.getLogger("rq.worker").disabled = True
     redis = Redis.from_url(settings.redis_url.get_secret_value(), socket_connect_timeout=2)

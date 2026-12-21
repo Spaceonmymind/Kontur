@@ -6,3 +6,11 @@
 - Обязательно тестировать изменения и документировать их, результаты проверок и ограничения; не скрывать ошибки и не предоставлять фиктивные результаты тестов.
 - Контролировать платные запросы и расходы; защищать секреты и не публиковать их значения.
 - Каждый этап требует отдельной технической приёмки; готовность к рассмотрению не означает приёмку.
+
+## Проверки
+
+- Рабочая сборка использует compose.yaml. Тесты выполняйте отдельно от рабочей БД и Redis. Никогда не загружайте файл окружения сервера в тестовый процесс.
+- Для frontend используйте Node 22 и команды `cd app && npm ci && npm run lint && node --test tests/*.test.mjs && npm run build`.
+- Для независимых проверок используйте Python 3.12. Из корня установите `python -m pip install -r backend/requirements-test.lock` в отдельную venv. Проверяйте `PYTHONPATH=backend:. python -m pytest backend/tests/test_deployment.py backend/tests/test_workflow_live.py backend/tests/test_config_storage.py`.
+- Вариант без локальной venv — `docker build -f backend/Dockerfile --target test -t kontur-unit .` и `docker run --rm --network none kontur-unit python -m pytest -p no:cacheprovider tests/test_deployment.py tests/test_config_storage.py tests/test_workflow_live.py`.
+- Полная интеграционная регрессия требует изолированных PostgreSQL и Redis, отдельных баз для наборов тестов, закрытых Excel-эталонов и сохранённых ответов. Ограничения на имена БД и номера Redis в этих тестах предохраняют рабочие данные. Не снимайте их. Указывайте отдельно проверки с имитацией транспорта, пропуски и живые вызовы.

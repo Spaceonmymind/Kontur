@@ -153,7 +153,7 @@ def test_finish_length_is_not_stop():
 
 
 def test_relay_counts_activity_in_either_direction(monkeypatch):
-    from scripts.demo import polza_egress as relay
+    import polza_egress as relay
 
     monkeypatch.setattr(relay, "IDLE_SECONDS", 0.15)
 

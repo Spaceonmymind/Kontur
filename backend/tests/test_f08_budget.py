@@ -129,6 +129,16 @@ def test_overlapping_version_and_unknown(ledger):
     with pytest.raises(ValueError, match="budget"):
         invoke(gateway, project="selected", user="selected")
     assert invoke(gateway, project="selected", user="other")["status"] == "SUCCEEDED"
+    # Same-key observers can see a committed reservation before the first
+    # caller has settled it. Track actual sends separately from observers.
+    sent = []
+    original = gateway.provider.complete
+
+    def counted(call, route):
+        sent.append(call.key)
+        return original(call, route)
+
+    gateway.provider.complete = counted
     with ThreadPoolExecutor(5) as pool:
         changed = pool.submit(policy, engine, "user", "2", 2)
 
@@ -140,10 +150,19 @@ def test_overlapping_version_and_unknown(ledger):
 
         results = list(pool.map(request, range(4)))
         changed.result()
-    assert set(results) <= {"SUCCEEDED", "blocked"}
+    if "RUNNING" in results:
+        assert "SUCCEEDED" in results
+        assert sent == ["concurrent"]
+        with engine.connect() as conn:
+            settled = conn.execute(text(
+                "SELECT status FROM ai_calls WHERE id='concurrent'"
+            )).scalar_one()
+        assert settled == "SUCCEEDED"
+    assert set(results) <= {"SUCCEEDED", "RUNNING", "blocked"}
     assert (
         invoke(gateway, project="other", user="selected", key="concurrent")["status"] == "SUCCEEDED"
     )
+    assert sent == ["concurrent"]
     with engine.connect() as conn:
         assert conn.execute(text("SELECT count(*) FROM ai_calls")).scalar_one() == 3
         assert conn.execute(
@@ -190,3 +209,34 @@ def test_pool_timeout_does_not_send_second_request():
             release.set()
             server.shutdown()
             thread.join()
+
+
+@pytest.mark.integration
+def test_instance_ceiling_preserves_unknown_across_owners(ledger):
+    from types import SimpleNamespace
+    from kontur.ai_gateway import Polza, pilot_route
+    from kontur.pilot_policy import SOL
+
+    engine, _ = ledger
+    sent = []
+
+    class Local(Polza):
+        def complete(self, call, route, **options):
+            sent.append(call.user)
+            raise httpx.ReadTimeout("unknown")
+
+    gateway = Clocked(engine, Local("offline", transport=httpx.MockTransport(lambda _: None)),
+                      pilot_settings=SimpleNamespace(environment="production"), pilot_budget=Decimal("10000"))
+    with engine.begin() as conn:
+        conn.execute(text("""INSERT INTO ai_calls(id,fingerprint,model,route,tariff,reserved,
+          project_key,user_key,workflow,status,details,created_at) SELECT 'prior'||i,:hash,:model,'pilot','t',
+          case when i=2631 then 2.2 else 3.8 end,'first','alice','past','UNKNOWN','{}',now()-interval '2 days' from generate_series(1,2631) as i"""), dict(hash="1"*64,model=SOL))
+    call = Call(key="same",model=SOL,user="bob",system="",message="ok")
+    route = pilot_route(SOL)
+    assert gateway.invoke(call,route)["status"] == "UNKNOWN"
+    assert gateway.invoke(call,route)["status"] == "UNKNOWN"
+    with pytest.raises(ValueError,match="budget"):
+        gateway.invoke(call.model_copy(update={"user":"alice","key":"next"}),route)
+    assert sent == ["bob"]
+    with engine.connect() as conn:
+        assert conn.execute(text("SELECT sum(reserved) FROM ai_calls WHERE status='UNKNOWN'")).scalar_one() == 10000

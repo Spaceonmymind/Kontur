@@ -7,7 +7,7 @@ import { createPortal } from 'react-dom'
 import { useRef, useState, useId, type FormEvent } from 'react'
 import { ChartPanel } from './components/TerminalCharts'
 import { SavedSeriesChart } from './components/IftpCharts'
-import type { ScreenKey } from './screens/IftpScreens'
+import type { ScreenKey } from './lib/iftpNavigation'
 import { api } from './lib/portalApi'
 import { usePortalQuery } from './lib/usePortalQuery'
 

@@ -54,7 +54,7 @@ def certificate(tmp_path_factory):
 
 
 def run_route(monkeypatch, certificate, engine, case):
-    from scripts.demo import polza_egress as relay
+    import polza_egress as relay
 
     server, trust = certificate
     posts, tunnels, connections = [], [], []

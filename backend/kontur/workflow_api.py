@@ -712,17 +712,20 @@ def accept_prototype_inputs(project_id: UUID, run: UUID, data: PrototypeProposal
 @router.get("/assistant-readiness")
 def assistant_readiness(project_id: UUID, request: Request, _context=Depends(scope)):
     """Readiness is policy-only. Never invoke a provider or reserve funds here."""
-    from .pilot_policy import HOLD, MODEL, accounting_only
-    record_only = accounting_only(request.app.state.settings, _context[1])
+    from .pilot_policy import HOLD, MODEL
+    settings = request.app.state.settings
+    budget = settings.live_ai_pilot_budget_rub
     fixture = request.app.state.settings.environment == "test" and request.app.state.settings.browser_mock_ai
     source = analysis_source(_context[0], project_id, fixture=fixture)
     return {
         "source": dict(source) if source else None, "fixture": fixture,
         "model": MODEL, "hold_per_call": float(HOLD),
-        "budget_enforcement": "disabled" if record_only else "enabled",
-        "budget_available": record_only or _context[0].execute(text("""
-            SELECT coalesce(sum(coalesce(charged,reserved)),0)+:hold<=50 FROM ai_calls WHERE user_key=:actor
-        """),dict(hold=HOLD,actor=str(_context[1]))).scalar_one(),
+        "budget_enforcement": "enabled",
+        "budget_available": _context[0].execute(text("""
+            SELECT coalesce(sum(coalesce(charged,reserved)),0)+:hold<=:budget FROM ai_calls
+            WHERE :global_scope OR user_key=:actor
+        """),dict(hold=HOLD, actor=str(_context[1]), global_scope=settings.environment == "production",
+                  budget=budget if settings.environment == "production" else 50)).scalar_one(),
         "live_launch_allowed": (request.app.state.settings.workflow_enabled
                                 and request.app.state.settings.live_ai_pilot_budget_rub is not None),
         "reason": "BILLING_RECONCILIATION_REQUIRED",
@@ -891,7 +894,7 @@ def dialogue_start(project_id:UUID,data:dialogue.Turn,request:Request,idempotenc
     from .research_workspace import context as research_context
     research=research_context(conn,project_id,data.version_id)
     if (settings.live_ai_pilot_budget_rub is None or (not settings.prototype_finance_enabled and not research)
-        or settings.research_owner!=str(actor) or not data.question.strip()
+        or (settings.environment != "production" and settings.research_owner != str(actor)) or not data.question.strip()
         or (request.headers.get("X-Kontur-Test-Fixture")=="1" and not fixture)):
         raise HTTPException(403)
     writable(project(conn,project_id,actor,lock=True))
