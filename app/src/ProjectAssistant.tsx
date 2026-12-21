@@ -1,3 +1,4 @@
+import { uuidV4 } from './lib/uuid'
 import { MessageSquare, Sparkles } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { api } from './lib/portalApi'
@@ -82,7 +83,7 @@ export default function ProjectAssistant({ canDiagnose, base, archived, descript
     if(!draft.data||!savedAnswers.data||!pilot.data||busy)return
     const input={version_id:pilot.data.input_version,draft_revision:draft.data.revision,answer_revision:savedAnswers.data.revision,accepted:true}
     const payload=JSON.stringify(input)
-    if(applyKey.current.payload!==payload)applyKey.current={payload,key:crypto.randomUUID()}
+    if(applyKey.current.payload!==payload)applyKey.current={payload,key:uuidV4()}
     setBusy(true);setFailed(false)
     try{
       const data=await api<{version_id:string}>(base+'/calculations/experiments/automatic-scenarios','POST',input,applyKey.current.key)
@@ -112,7 +113,7 @@ export default function ProjectAssistant({ canDiagnose, base, archived, descript
   async function launchPilot() {
     if (busy) return
     const payload = base + '/workflows/assistant-start'
-    if (token.current?.payload !== payload + inputVersion) token.current = { payload: payload + inputVersion, key: crypto.randomUUID() }
+    if (token.current?.payload !== payload + inputVersion) token.current = { payload: payload + inputVersion, key: uuidV4() }
     setBusy(true); setFailed(false); setNotice('')
     try {
       const job = await api<{ id: string }>(payload, 'POST', { input_version: inputVersion || null }, token.current.key)
@@ -130,7 +131,7 @@ export default function ProjectAssistant({ canDiagnose, base, archived, descript
       configuration: estimate.configuration, upper_rub: estimate.upper_rub, accepted: true,
     }
     const payload = JSON.stringify(body)
-    if (token.current?.payload !== payload) token.current = { payload, key: crypto.randomUUID() }
+    if (token.current?.payload !== payload) token.current = { payload, key: uuidV4() }
     setBusy(true); setFailed(false); setNotice('')
     try {
       await api(base + '/workflows/assistant-consent', 'POST', body, token.current.key)

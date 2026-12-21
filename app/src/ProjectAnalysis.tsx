@@ -1,3 +1,4 @@
+import { uuidV4 } from './lib/uuid'
 import {bodyOf} from "./lib/sector"
 import AnalysisReport from './AnalysisReport'
 import { customerText } from './lib/customerText'
@@ -99,7 +100,7 @@ export default function ProjectAnalysis({ compact=false, canDiagnose, onCalculat
     const urls = String(values.get('urls') ?? '').split(/\s+/).filter(Boolean)
     const input = { query: String(values.get('query') ?? ''), urls, region: 'Россия', cache: false }
     const payload = JSON.stringify(input)
-    if (researchKey.current?.payload !== payload) researchKey.current = { payload, key: crypto.randomUUID() }
+    if (researchKey.current?.payload !== payload) researchKey.current = { payload, key: uuidV4() }
     setFetching(true); setResearchError(false)
     try {
       await api(researchRoot, 'POST', input, researchKey.current.key)
@@ -125,7 +126,7 @@ export default function ProjectAnalysis({ compact=false, canDiagnose, onCalculat
   async function launch() {
     if (busy) return
     setBusy(true); setFailed('')
-    key.current ??= crypto.randomUUID()
+    key.current ??= uuidV4()
     try {
       const urls = (researchUrls.current?.value ?? '').split(/\s+/).filter(Boolean)
       const selected = !source && readiness.data?.prototype_scenarios_available && !readiness.data.fixture

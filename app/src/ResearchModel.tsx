@@ -1,3 +1,4 @@
+import { uuidV4 } from './lib/uuid'
 import { Expansion, ScopeSummary, SectionResults, type Plan, type Section } from './AnalysisScope'
 import { StageQuestions, type StageForm } from './StageQuestions'
 import { analysisSection } from './lib/analysisSections'
@@ -501,7 +502,7 @@ export function ResearchModel({
         url + '/' + op,
         'POST',
         body,
-        crypto.randomUUID(),
+        uuidV4(),
       )
       await refresh(r.version)
       change({})

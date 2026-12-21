@@ -1,3 +1,4 @@
+import { uuidV4 } from './lib/uuid'
 import {completion,computed,confidence,progress,unavailable} from './lib/scenarioStatus'
 import { customerText } from './lib/customerText'
 import {metric as showMetric} from './lib/metrics'
@@ -144,7 +145,7 @@ export default function FinanceExperiment({ finish,calculated,base, archived, on
       draft_revision: draft.data.revision,
     }
     const payload = JSON.stringify(input)
-    if (idempotency.current?.payload !== payload) idempotency.current = { payload, key: crypto.randomUUID() }
+    if (idempotency.current?.payload !== payload) idempotency.current = { payload, key: uuidV4() }
     setPending(true); setProblem('')
     try {
       const job = await api<{ id: string }>(prototype ? base + '/calculations' : root + '/from-draft', 'POST', input, idempotency.current.key)
@@ -166,7 +167,7 @@ export default function FinanceExperiment({ finish,calculated,base, archived, on
       sales: ['low', 'middle', 'high'].map(key => Number(values.get(key))),
     }
     const payload = JSON.stringify(input)
-    if (trioKey.current?.payload !== payload) trioKey.current = { payload, key: crypto.randomUUID() }
+    if (trioKey.current?.payload !== payload) trioKey.current = { payload, key: uuidV4() }
     setPending(true); setProblem('')
     try {
       const result = await api<{ version_id: string }>(trioPath, 'POST', input, trioKey.current.key)
@@ -181,7 +182,7 @@ export default function FinanceExperiment({ finish,calculated,base, archived, on
 
     const input = { version_id: version, draft_revision: draft.data.revision,scenario_id:scenario||null, accepted: true }
     const payload = JSON.stringify(input)
-    if (trioKey.current?.payload !== payload) trioKey.current = { payload, key: crypto.randomUUID() }
+    if (trioKey.current?.payload !== payload) trioKey.current = { payload, key: uuidV4() }
     setPending(true); setProblem('')
     try {
       const result = await api<{ version_id: string }>(root + '/automatic-scenarios', 'POST', input, trioKey.current.key)

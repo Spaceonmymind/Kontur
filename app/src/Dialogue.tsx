@@ -1,3 +1,4 @@
+import { uuidV4 } from './lib/uuid'
 import { outdated } from './lib/resultFreshness'
 import { Send } from 'lucide-react'
 import { useEffect, useState, useRef } from 'react'
@@ -212,7 +213,7 @@ export default function Dialogue({
             root,
             'POST',
             { ...scope, draft_revision: updated.revision },
-            crypto.randomUUID(),
+            uuidV4(),
           )
           setJob(next.id)
           setNotice('Изменения сохранены.')
@@ -229,7 +230,7 @@ export default function Dialogue({
             : { ...scope, draft_revision: d.revision }
         const encoded = JSON.stringify(body)
         if (token.current.body !== encoded)
-          token.current = { body: encoded, key: crypto.randomUUID() }
+          token.current = { body: encoded, key: uuidV4() }
         const r = await api<{ id: string }>(
           kind === 'ask' ? url : root,
           'POST',

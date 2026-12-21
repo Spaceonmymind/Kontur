@@ -1,3 +1,4 @@
+import { uuidV4 } from './lib/uuid'
 import { Send, LoaderCircle } from 'lucide-react'
 import { Content } from './AnalysisResultModal'
 import './ResearchDialogue.css'
@@ -52,7 +53,7 @@ export function ResearchDialogue({
   const [sending, setSending] = useState(false),
     [question, setQuestion] = useState(()=>saved()?.text||''),
     [failure, setFailure] = useState('')
-  const [key, setKey] = useState<string>(() => saved()?.key || crypto.randomUUID())
+  const [key, setKey] = useState<string>(() => saved()?.key || uuidV4())
   const visible = turns.data?.filter((t) => t.current_mode) ?? []
   const pending = visible.some((t) => t.pending)
   const history = useRef<HTMLDivElement>(null)
@@ -149,7 +150,7 @@ export function ResearchDialogue({
           </p>
         )}
         {held && <p role="status">Для этого вопроса нужна сверка списания.</p>}
-        {reconciled && !pending && <button className="button secondary" onClick={()=>{remember(null);setQuestion('');setKey(crypto.randomUUID());setFailure('')}}>Новый вопрос</button>}
+        {reconciled && !pending && <button className="button secondary" onClick={()=>{remember(null);setQuestion('');setKey(uuidV4());setFailure('')}}>Новый вопрос</button>}
         {((failure && !reconciled) || turns.error) && (
           <p role="alert">
             {turns.error?'История временно недоступна.':failure}
@@ -186,7 +187,7 @@ export function ResearchDialogue({
             setDiagnosis(undefined)
             }
             setQuestion('')
-            setKey(crypto.randomUUID())
+            setKey(uuidV4())
             remember(null)
             setFailure('')
             turns.refresh()
@@ -209,7 +210,7 @@ export function ResearchDialogue({
           value={question}
           disabled={archived || sending}
           onChange={(e) => {
-            if(failure||reconciled||saved()){setKey(crypto.randomUUID());setFailure('');remember(null)}
+            if(failure||reconciled||saved()){setKey(uuidV4());setFailure('');remember(null)}
             setQuestion(e.target.value)
           }}
           onKeyDown={(e) => {

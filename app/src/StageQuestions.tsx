@@ -1,3 +1,4 @@
+import { uuidV4 } from './lib/uuid'
 import { useState, useRef } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
 import { api } from './lib/portalApi'
@@ -100,7 +101,7 @@ export function StageQuestions({
           approve_provider: !local,
           reply: { role, values, estimate },
         },
-        crypto.randomUUID(),
+        uuidV4(),
       )
       try {
         sessionStorage.removeItem(key)

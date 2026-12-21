@@ -1,3 +1,4 @@
+import { uuidV4 } from './lib/uuid'
 import {running} from './lib/modelRunning'
 import {ResearchModel,type Research} from './ResearchModel'
 import {SectorForecast,type Sector} from './SectorForecast'
@@ -136,7 +137,7 @@ function Documents({ base, onError, archived }: PanelProps) {
     const body = new FormData(form)
     setUploadNotice('')
     void action.run(async () => {
-      const uploaded = await api<Doc[]>(`${base}/documents`, 'POST', body, crypto.randomUUID())
+      const uploaded = await api<Doc[]>(`${base}/documents`, 'POST', body, uuidV4())
       setSelected(uploaded[0]?.id); setVersion(undefined); setFileNames([]); form.reset(); docs.refresh()
       setUploadNotice('Файлы приняты. Обработка выполняется отдельно.')
     })
@@ -185,7 +186,7 @@ function Research({ base, onError, archived }: PanelProps) {
     const form = event.currentTarget
     const input = new FormData(form)
     void action.run(async () => {
-      const created = await api<Job>(path, 'POST', { query: input.get('query') }, crypto.randomUUID())
+      const created = await api<Job>(path, 'POST', { query: input.get('query') }, uuidV4())
       setSelected(created.id); jobs.refresh(); form.reset()
     })
   }
@@ -267,7 +268,7 @@ function Workflows({ base, versions, archived, onError, researchView, diagnostic
     void action.run(async () => {
       const previous = pendingLaunch.current
       const request = previous?.definition === name && previous.version === version && previous.scenario === scenario
-        ? previous : { definition: name, version, scenario, key: crypto.randomUUID() }
+        ? previous : { definition: name, version, scenario, key: uuidV4() }
       pendingLaunch.current = request
       const created = await api<Job>(root, 'POST', { name, version: definition.version, input_version: version, scenario_id: scenario || null }, request.key)
       choose(created.id); setShowReview(false); jobs.refresh()
